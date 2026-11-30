@@ -59,8 +59,8 @@ All money is handled as integer cents to avoid rounding errors.
 ## Project structure
 
 ```
-index.html            The whole website, built and ready to deploy
-vercel.json           Vercel settings (security headers)
+public/index.html     The whole website, built and ready to deploy
+vercel.json           Vercel settings (build, output folder, security headers)
 package.json          npm scripts: test, build
 src/
   engine.js           Tax calculation engine (cents, two independent checks)
@@ -77,15 +77,15 @@ Requires Node.js 18 or later. There are no dependencies to install.
 
 ```bash
 npm test         # run the tax engine tests
-npm run build    # rebuild index.html after editing anything in src/
+npm run build    # rebuild public/index.html after editing anything in src/
 ```
 
-To try it locally, open `index.html` in a browser, or run `npx serve .`
+To try it locally, open `public/index.html` in a browser, or run `npx serve public`
 
 ## Deploy to Vercel
 
 1. On [vercel.com](https://vercel.com), choose **Add New → Project** and import this repository.
-2. Set the framework preset to **Other** and leave the build command and output directory empty.
+2. Set the framework preset to **Other**. The build command and output folder come from `vercel.json`.
 3. Click **Deploy**. Every push to `main` redeploys automatically.
 
 ## Roadmap
