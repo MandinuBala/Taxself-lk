@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaxSelf LK – File your own income tax return, free</title>
+<meta name="description" content="Free tool for Sri Lankans to prepare their own 2025/2026 income tax return for RAMIS. Sinhala, Tamil and English. Your answers never leave your device.">
+<meta property="og:title" content="TaxSelf LK – File your own income tax return, free">
+<meta property="og:description" content="Answer simple questions, check every figure, get a ready filing pack for RAMIS. No tax agent fees.">
+<meta name="theme-color" content="#4b0d1e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='10' fill='%23ff7a1a'/%3E%3Cpath d='M9 8h12M9 13h8M9 18h5' stroke='%232a1300' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='20.5' cy='20' r='4.5' fill='%234b0d1e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, local, confident — a helpful Sri Lankan friend who knows tax, not a bank.
+   IDEA: the paper trail of a tax year — certificates in, a stamped receipt out — guided by a chatty tax buddy.
+   PICTURE: hero illustration of T-10 and bank certificates fanning into a saffron "Ready to file" stamp; the live summary is a torn paper receipt.
+   COLOUR and TYPE: deep lotus-maroon hero, warm white canvas, saffron accent; Sora headings, DM Sans body, Noto Sinhala/Tamil.
+   LAYOUT: bar nav in hero, split hero with illustration, numbered timeline, chat-style question card beside timeline + receipt, FAQ grid, footer. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ef,#120c0e);--card:light-dark(#ffffff,#1d1518);--ink:light-dark(#1c1416,#f4ecee);--mut:light-dark(#6d6265,#b3a6aa);
+--line:light-dark(#ebe4dd,#33272b);--soft:light-dark(#fbf9f6,#251c1f);--mar:#4b0d1e;--mar2:#6e1530;--saf:#ff7a1a;--saf2:light-dark(#fff1e6,#3a2212);--safk:#2a1300;--bad:light-dark(#b42318,#ff8b7e);--ok:light-dark(#0b7a4b,#6fd6a1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans","Noto Sans Sinhala","Noto Sans Tamil",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo,.disp{font-family:"Sora","Noto Sans Sinhala","Noto Sans Tamil",system-ui,sans-serif}
+body.si,body.si h1,body.si h2,body.si h3{font-family:"Noto Sans Sinhala","DM Sans",system-ui,sans-serif}
+body.ta,body.ta h1,body.ta h2,body.ta h3{font-family:"Noto Sans Tamil","DM Sans",system-ui,sans-serif}
+.cnt{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+/* hero */
+.hero{background:var(--mar);color:#fbeff2;position:relative;overflow:hidden;
+ background-image:radial-gradient(700px 500px at 100% 0%,rgba(255,122,26,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(110,21,48,.9),transparent 70%)}
+.hero::before{content:"10  50  120  170  190";position:absolute;right:-2%;bottom:-6%;font:800 clamp(80px,14vw,200px)/1 "Sora",sans-serif;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);white-space:nowrap;pointer-events:none;letter-spacing:-.02em}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
+.links{display:flex;gap:26px;font-size:15px}.links a{color:rgba(255,255,255,.75);text-decoration:none}.links a:hover{color:#fff}
+@media(max-width:800px){.links{display:none}}
+.seg3{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:4px;gap:2px}
+.seg3 button{min-height:36px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.8);font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.seg3 button[aria-pressed=true]{background:#fff;color:var(--mar)}
+.herob{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding:clamp(28px,5vw,64px) 0 clamp(56px,7vw,96px);position:relative}
+@media(max-width:920px){.herob{grid-template-columns:minmax(0,1fr)}.art{max-width:460px}}
+.kick{display:inline-flex;align-items:center;gap:8px;background:rgba(255,122,26,.16);color:#ffb37a;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--saf);box-shadow:0 0 0 4px rgba(255,122,26,.25)}
+.hero h1{font-size:clamp(36px,5.6vw,64px);line-height:1.02;letter-spacing:-.035em;margin:18px 0 18px;text-wrap:balance;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--saf)}
+body.si .hero h1,body.ta .hero h1{font-size:clamp(28px,4vw,46px);line-height:1.25;letter-spacing:0}
+.hero p.lede{font-size:clamp(16px,1.6vw,19px);color:rgba(251,239,242,.8);max-width:56ch;margin:0 0 30px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.big{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 26px;border-radius:16px;background:var(--saf);color:var(--safk);font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 12px 0 -4px rgba(0,0,0,.25)}
+.big:hover{filter:brightness(1.06)}
+.ghost2{display:inline-flex;align-items:center;min-height:56px;padding:0 20px;border-radius:16px;border:1.5px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;font-size:14px;color:rgba(251,239,242,.75)}
+.facts span{display:flex;gap:8px;align-items:center}
+.art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}
+@media(prefers-reduced-motion:no-preference){.stamp{animation:pop .6s .4s both cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.4) rotate(-30deg);opacity:0}}}
+/* timeline */
+h2.sh{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.03em;margin:64px 0 0;line-height:1.1}
+body.si h2.sh,body.ta h2.sh{letter-spacing:0}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:28px 0 0;position:relative}
+.tl::before{content:"";position:absolute;top:24px;left:24px;right:24px;border-top:2px dashed light-dark(#e2d6cc,#3a2c30)}
+@media(max-width:760px){.tl{grid-template-columns:minmax(0,1fr)}.tl::before{display:none}}
+.tl div{position:relative}
+.tl .n{width:48px;height:48px;border-radius:50%;background:var(--saf);color:var(--safk);display:grid;place-items:center;font:800 20px "Sora",sans-serif;box-shadow:0 0 0 8px var(--bg);margin-bottom:14px}
+.tl h3{margin:0 0 4px;font-size:19px}.tl p{margin:0;color:var(--mut);max-width:34ch}
+/* app */
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;margin:30px auto 0;align-items:start}
+@media(max-width:920px){.app{grid-template-columns:minmax(0,1fr)}}
+.side{position:sticky;top:20px;display:grid;gap:22px}
+@media(max-width:920px){.side{display:contents}.side>div:first-child{order:0}#main{order:1}#aside{order:2}}
+.prog{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 16px}.prog i{display:block;height:100%;background:var(--saf);border-radius:99px;transition:width .3s}
+.lbl{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mut);margin:0 0 8px}
+ol.st{list-style:none;margin:0;padding:0;position:relative}
+ol.st::before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:2px;background:var(--line)}
+ol.st button{position:relative;width:100%;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:transparent;border:0;border-radius:12px;padding:7px 8px 7px 0;font:inherit;color:var(--ink);cursor:pointer;min-height:46px}
+ol.st button:hover:not(:disabled) b{color:var(--saf)}
+ol.st button:disabled{opacity:.4;cursor:not-allowed}
+ol.st .num{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mut);background:var(--bg)}
+ol.st [aria-current=step] .num{background:var(--mar);border-color:var(--mar);color:#fff;box-shadow:0 0 0 5px light-dark(#f3dde3,#3b1622)}
+ol.st .ok .num{background:var(--ok);border-color:var(--ok);color:#fff}
+ol.st b{display:block;font-size:14px;font-weight:600;line-height:1.25}ol.st [aria-current=step] b{font-weight:800}ol.st small{display:block;font-size:12px;color:var(--mut)}
+@media(max-width:920px){ol.st{display:flex;overflow-x:auto;gap:4px;padding-bottom:6px}ol.st::before{display:none}ol.st li{flex:none}ol.st button{grid-template-columns:30px auto;padding:4px 12px 4px 0}ol.st small{display:none}ol.st .num{width:30px;height:30px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:0 2px 0 var(--line),0 24px 60px -20px rgba(75,13,30,.15)}
+.chd{padding:28px clamp(18px,3vw,36px) 22px}
+.agent{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start}
+.av{width:48px;height:48px;border-radius:16px;background:var(--mar);display:grid;place-items:center;transform:rotate(-6deg)}
+.bub{background:var(--saf2);border-radius:4px 22px 22px 22px;padding:16px 20px}
+.eye{font-size:13px;font-weight:700;color:light-dark(#b4500d,#ffb37a);margin:0 0 4px}
+.cbd{padding:6px clamp(18px,3vw,36px) 26px}
+.cft{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:18px clamp(18px,3vw,36px);border-top:1px dashed var(--line)}
+.cft .hint{font-size:13px;color:var(--mut)}
+main h2{font-size:clamp(21px,2.3vw,27px);line-height:1.2;letter-spacing:-.02em;margin:0;text-wrap:balance}
+body.si main h2,body.ta main h2{letter-spacing:0;line-height:1.35}
+.lead{color:var(--mut);margin:6px 0 0;max-width:62ch;font-size:15px}
+.bub .lead{color:light-dark(#6b4a33,#d9c2b2)}
+h3{font-size:16px;margin:26px 0 10px}
+label.f{display:block;margin:0 0 18px}
+label.f>span{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+label.f small,.help{display:block;color:var(--mut);font-size:13px;margin-top:5px}
+input[type=text],input[type=email],input[type=tel],input[type=date],select.in{width:100%;min-height:52px;font:inherit;font-size:16px;padding:10px 16px;border:2px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input:focus,select.in:focus{outline:none;border-color:var(--saf);box-shadow:0 0 0 4px rgba(255,122,26,.18);background:var(--card)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+input.money{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+input.bad{border-color:var(--bad)}
+.box{border:2px solid var(--line);border-radius:20px;padding:18px;margin:0 0 14px}
+.box .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.ticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.ticks{grid-template-columns:minmax(0,1fr)}}
+.ticks label{display:flex;gap:12px;align-items:center;padding:14px 16px;border:2px solid var(--line);border-radius:18px;cursor:pointer;min-height:58px;font-size:15px;font-weight:500;transition:border-color .15s,background .15s,transform .15s}
+.ticks label:hover{transform:translateY(-1px)}
+.ticks label:has(input:checked){border-color:var(--saf);background:var(--saf2)}
+.ticks input{width:20px;height:20px;flex:none;accent-color:var(--saf)}
+.ticks .unsup{border-style:dashed;color:var(--mut)}
+.route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr)}}
+.route label{position:relative;border:2px solid var(--line);border-radius:20px;padding:18px;cursor:pointer;display:block}
+.route label:has(input:checked){border-color:var(--mar);background:light-dark(#fbf0f3,#2b1419)}
+.route label.dis{opacity:.4;cursor:not-allowed}
+.route b{display:block;font-size:17px;font-family:"Sora",sans-serif}.route .rec{font-size:12px;font-weight:700;background:var(--mar);color:#fff;padding:3px 10px;border-radius:999px;display:inline-block;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.seg label{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:2px solid var(--line);border-radius:999px;cursor:pointer;font-weight:600;font-size:15px}
+.seg label:has(input:checked){border-color:var(--saf);background:var(--saf);color:var(--safk)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.qt{font-weight:600;font-size:15px}
+.note{border-left:4px solid var(--saf);background:var(--soft);border-radius:0 14px 14px 0;padding:12px 16px;margin:0 0 18px;font-size:15px}
+.stop{border:2px solid var(--bad);background:light-dark(#fef3f2,#2a1614);border-radius:18px;padding:14px 18px;margin:16px 0}
+.stop b{color:var(--bad)}
+.warn{color:var(--bad);font-size:14px;margin:4px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:16px;border:0;background:var(--mar);color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 6px 0 -2px #2c0711}
+.btn:active{transform:translateY(2px);box-shadow:0 3px 0 -2px #2c0711}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.sm{min-height:42px;padding:0 16px;font-size:14px;font-weight:600;border-radius:12px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.link{background:none;border:0;color:var(--mut);font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:44px;padding:0 6px}
+.link:hover{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+/* receipt */
+.sum{position:relative;padding:22px 22px 26px;border-radius:20px 20px 0 0;box-shadow:0 24px 50px -24px rgba(75,13,30,.3)}
+.sum::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-11px;height:12px;background:radial-gradient(circle at 8px 12px,transparent 7px,var(--card) 7.5px) repeat-x;background-size:16px 12px}
+.sum h2{font-size:15px;margin:0 0 4px;text-align:center}
+.sum .sub2{text-align:center;font-size:12px;color:var(--mut);margin:0 0 12px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+.rung{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;font-size:13px}
+.cage{font-variant-numeric:tabular-nums;font-size:11px;font-weight:700;border:1.5px solid var(--line);border-radius:6px;text-align:center;padding:1px 0;color:var(--mut)}
+.amt{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-weight:700}
+.result{margin-top:12px;border-top:2px dashed var(--line);padding-top:14px}
+.result .k{font-size:13px;color:var(--mut);font-weight:600}.result .v{font:800 clamp(24px,2.4vw,30px)/1.15 "Sora",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em;color:var(--ink)}
+.result .v::after{content:"";display:block;height:6px;width:60%;background:var(--saf);border-radius:99px;margin-top:4px;opacity:.85}
+.bands{margin-top:14px;font-size:12px}.bar2{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;margin:5px 0}
+.bar2 i{display:block;height:8px;background:var(--mar);border-radius:99px}
+.checkline{font-size:12px;margin:12px 0 0}
+.priv{font-size:12px;color:var(--mut);margin:8px 0 0;display:flex;gap:6px}
+/* review & pack */
+dl.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin:0;font-size:15px}
+dl.kv dt{color:var(--mut)}dl.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;font-weight:700}
+.conf{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft);font-weight:600;cursor:pointer;border:2px solid transparent}
+.conf:has(input:checked){border-color:var(--ok)}
+.conf input{width:22px;height:22px;accent-color:var(--ok)}
+.done{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--mut);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+td.c{width:64px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--mar2)}
+:root[data-theme=dark] td.c{color:#ffb37a}
+.sec{margin:0 0 26px}.sec h3{margin:0 0 6px;padding:10px 14px;background:var(--saf2);border-radius:12px;font-size:15px}
+ol.how2{padding-left:22px}ol.how2 li{margin:0 0 8px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);white-space:normal;font-weight:400}.stack td:empty{display:none}.stack td.n{text-align:start}}
+/* faq & footer */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0 0;align-items:start}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+.faq details{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:0 20px}
+.faq details[open]{border-color:var(--saf)}
+.faq summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--saf);font-weight:800}.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 18px;color:var(--mut)}
+footer{margin:64px 0 0;padding:28px 0 40px;border-top:2px dashed var(--line);color:var(--mut);font-size:13px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,10px);background:var(--mar);color:#fff;padding:10px 18px;border-radius:14px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast,input,.ticks label{transition:none}}
+</style>
+</head>
+<body>
+<div class="hero">
+ <div class="cnt">
+  <div class="bar">
+    <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="10" fill="#ff7a1a"/><path d="M9 8h12M9 13h8M9 18h5" stroke="#2a1300" stroke-width="2.4" stroke-linecap="round"/><circle cx="20.5" cy="20" r="4.5" fill="#4b0d1e"/><path d="M18.6 20l1.4 1.4 2.4-2.6" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="brand"></span></a>
+    <div class="links"><a href="#how" data-t="nav_how"></a><a href="#app" data-t="nav_start"></a><a href="#faq" data-t="nav_faq"></a></div>
+    <div class="seg3" role="group" aria-label="Language"><button data-act="lang:en" lang="en">EN</button><button data-act="lang:si" lang="si">සිං</button><button data-act="lang:ta" lang="ta">த</button></div>
+  </div>
+  <div class="herob" id="top">
+   <div>
+    <span class="kick"><i></i><span data-t="hero_dead"></span></span>
+    <h1><span data-t="hero_h1"></span> <em data-t="hero_h2"></em></h1>
+    <p class="lede" data-t="hero_p"></p>
+    <div class="row"><a class="big" href="#app"><span data-t="hero_cta"></span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ghost2" href="#how" data-t="nav_how"></a></div>
+    <div class="facts"><span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span data-t="hero_lock"></span></span><span>Y/A 2025/2026</span></div>
+   </div>
+   <div class="art" aria-hidden="true"><svg viewBox="0 0 520 440" role="img" aria-label="">
+ <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f3ece6"/></linearGradient></defs>
+ <g transform="translate(6 86) rotate(-10)"><rect width="220" height="280" rx="18" fill="url(#pg)"/><rect x="0" y="0" width="220" height="54" rx="18" fill="#6e1530"/><rect x="0" y="36" width="220" height="18" fill="#6e1530"/>
+  <text x="20" y="34" fill="#fff" font-family="Sora,sans-serif" font-weight="800" font-size="18">T-10</text><text x="78" y="34" fill="#f6c9d4" font-family="DM Sans,sans-serif" font-size="12">APIT certificate</text>
+  <g fill="#e6ddd5"><rect x="20" y="78" width="120" height="9" rx="4"/><rect x="20" y="100" width="170" height="9" rx="4"/><rect x="20" y="122" width="90" height="9" rx="4"/></g>
+  <rect x="20" y="152" width="180" height="40" rx="10" fill="#fff1e6"/><text x="32" y="177" fill="#6d6265" font-family="DM Sans,sans-serif" font-size="12">Remuneration</text><text x="190" y="177" text-anchor="end" fill="#1c1416" font-family="Sora,sans-serif" font-weight="700" font-size="14">2,880,000</text>
+  <rect x="20" y="202" width="180" height="40" rx="10" fill="#fff1e6"/><text x="32" y="227" fill="#6d6265" font-family="DM Sans,sans-serif" font-size="12">APIT</text><text x="190" y="227" text-anchor="end" fill="#1c1416" font-family="Sora,sans-serif" font-weight="700" font-size="14">74,400</text></g>
+ <g transform="translate(286 14) rotate(7)"><rect width="210" height="230" rx="18" fill="url(#pg)"/><rect width="210" height="50" rx="18" fill="#ff7a1a"/><rect y="32" width="210" height="18" fill="#ff7a1a"/>
+  <text x="20" y="32" fill="#2a1300" font-family="Sora,sans-serif" font-weight="800" font-size="16">Bank WHT</text>
+  <g fill="#e6ddd5"><rect x="20" y="72" width="140" height="9" rx="4"/><rect x="20" y="94" width="100" height="9" rx="4"/></g>
+  <rect x="20" y="122" width="170" height="40" rx="10" fill="#fbf0f3"/><text x="32" y="147" fill="#6d6265" font-family="DM Sans,sans-serif" font-size="12">Interest</text><text x="180" y="147" text-anchor="end" fill="#1c1416" font-family="Sora,sans-serif" font-weight="700" font-size="14">140,000</text>
+  <rect x="20" y="170" width="170" height="40" rx="10" fill="#fbf0f3"/><text x="32" y="195" fill="#6d6265" font-family="DM Sans,sans-serif" font-size="12">Tax 10%</text><text x="180" y="195" text-anchor="end" fill="#1c1416" font-family="Sora,sans-serif" font-weight="700" font-size="14">14,000</text></g>
+ <g class="stamp" style="transform-origin:390px 330px"><circle cx="390" cy="330" r="82" fill="#ff7a1a"/><circle cx="390" cy="330" r="70" fill="none" stroke="#2a1300" stroke-width="2" stroke-dasharray="4 6" opacity=".5"/>
+  <path d="M362 330l18 18 34-38" stroke="#2a1300" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="390" y="388" text-anchor="middle" fill="#2a1300" font-family="Sora,sans-serif" font-weight="800" font-size="14">READY TO FILE</text></g>
+ <g transform="translate(70 372)"><rect width="168" height="54" rx="16" fill="#1c1416"/><text x="18" y="22" fill="#b3a6aa" font-family="DM Sans,sans-serif" font-size="11">Balance to pay</text><text x="18" y="42" fill="#fff" font-family="Sora,sans-serif" font-weight="800" font-size="18">Rs. 11,200</text></g>
+</svg></div>
+  </div>
+ </div>
+</div>
+<div class="cnt">
+  <h2 class="sh" id="how" data-t="how_h"></h2>
+  <div class="tl">
+    <div><div class="n">1</div><h3 data-t="how1_h"></h3><p data-t="how1_p"></p></div>
+    <div><div class="n">2</div><h3 data-t="how2_h"></h3><p data-t="how2_p"></p></div>
+    <div><div class="n">3</div><h3 data-t="how3_h"></h3><p data-t="how3_p"></p></div>
+  </div>
+  <div class="app" id="app">
+    <div class="side">
+      <div><div class="lbl"><span data-t="contents"></span><span id="pct"></span></div><div class="prog"><i id="progbar"></i></div><ol class="st" id="nav"></ol></div>
+      <div class="card sum" id="aside"></div>
+    </div>
+    <main class="card" id="main"></main>
+  </div>
+  <h2 class="sh" id="faq" data-t="faq_h"></h2>
+  <div class="faq">
+    <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+    <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+    <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+    <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+  </div>
+  <footer><span><b data-t="brand"></b> · <span data-t="foot"></span></span><span id="foot"></span></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+// Sri Lanka Individual Income Tax engine, Y/A 2025/2026
+// All money is handled as integer cents. Sources: IRD Asmt_IIT_001/002/004 2025/2026.
+const TaxEngine = (() => {
+  const RS = 100; // cents per rupee
+  const PERSONAL_RELIEF = 1800000 * RS;
+  const SOLAR_CAP = 600000 * RS;
+  const BANDS = [ // [width in cents, rate %]
+    [1000000 * RS, 6], [500000 * RS, 18], [500000 * RS, 24], [500000 * RS, 30], [Infinity, 36]
+  ];
+
+  // "1,234.50" -> 123450 cents. Blank/invalid -> 0. Negative -> 0.
+  function toCents(v) {
+    if (v === null || v === undefined) return 0;
+    const s = String(v).replace(/[,\s]/g, '').replace(/^Rs\.?/i, '');
+    if (s === '' || !/^\d*(\.\d{0,2})?$/.test(s)) return 0;
+    const [r, c = ''] = s.split('.');
+    return (parseInt(r || '0', 10) * RS) + parseInt((c + '00').slice(0, 2), 10);
+  }
+  const isBadNumber = v => {
+    if (v === null || v === undefined || String(v).trim() === '') return false;
+    return !/^\d*(\.\d{0,2})?$/.test(String(v).replace(/[,\s]/g, ''));
+  };
+  function fmt(c) {
+    const neg = c < 0; c = Math.abs(c);
+    const r = Math.floor(c / RS), ce = String(c % RS).padStart(2, '0');
+    return (neg ? '-' : '') + r.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + ce;
+  }
+  const sum = (rows, k) => (rows || []).reduce((a, r) => a + toCents(r[k]), 0);
+
+  // Method 1: walk the bands.
+  function progressiveTax(taxable) {
+    let left = taxable, tax = 0; const lines = [];
+    for (const [w, p] of BANDS) {
+      if (left <= 0) break;
+      const part = Math.min(left, w);
+      const t = Math.round(part * p / 100);
+      lines.push({ amount: part, rate: p, tax: t });
+      tax += t; left -= part;
+    }
+    return { tax, lines };
+  }
+  // Method 2 (independent check): closed form from cumulative thresholds.
+  function progressiveTaxCheck(taxable) {
+    const T = [0, 1000000, 1500000, 2000000, 2500000].map(x => x * RS);
+    const base = [0, 60000, 150000, 270000, 420000].map(x => x * RS); // tax at each threshold
+    const rate = [6, 18, 24, 30, 36];
+    let i = T.length - 1; while (i > 0 && taxable < T[i]) i--;
+    return base[i] + Math.round((taxable - T[i]) * rate[i] / 100);
+  }
+
+  function compute(s) {
+    const standard = s.route === 'standard';
+    const emp = (s.emp || []).filter(r => toCents(r.rem) || toCents(r.apit) || r.name);
+    const primary = emp.filter(r => r.type !== 'B'), secondary = emp.filter(r => r.type === 'B');
+    const intr = (s.int || []).filter(r => toCents(r.amount) || toCents(r.ait) || r.bank);
+    const rent = standard ? (s.rent || []).filter(r => toCents(r.amount) || r.prop) : [];
+    const div = standard ? (s.div || []).filter(r => toCents(r.amount) || r.co) : [];
+
+    const c = {};
+    // Schedule 1
+    c.s1_105 = sum(emp, 'rem');
+    c.s1_110 = 0;                     // terminal benefits: not supported
+    c.s1_111 = c.s1_105 + c.s1_110;
+    // Schedule 3
+    c.s3_interest = sum(intr, 'amount');
+    c.s3_rent = sum(rent, 'amount');
+    c.s3_304 = c.s3_interest + c.s3_rent;
+    c.s3_315 = c.s3_304;
+    c.s3_316 = Math.round(c.s3_rent * 25 / 100);
+    // Return Part A
+    c.r10 = c.s1_111; c.r20 = 0; c.r30 = c.s3_315; c.r40 = 0;
+    c.r50 = c.r10 + c.r20 + c.r30 + c.r40;
+    // Schedule 5C solar
+    const solarExp = standard && s.solarOn ? toCents(s.solar && s.solar.exp) : 0;
+    c.s5_512 = Math.min(solarExp, SOLAR_CAP);
+    c.s5_513 = solarExp - c.s5_512;
+    // Part B
+    c.r60 = c.s3_316;
+    c.r70 = c.s5_512;
+    const resident = !s.payer || s.payer.resident !== 'no';
+    c.r80 = resident ? Math.min(PERSONAL_RELIEF, c.r50) : 0;
+    c.r90 = c.r60 + c.r70 + c.r80;
+    c.r100 = 0;
+    c.r110 = c.r90 + c.r100;
+    c.r120 = Math.max(0, c.r50 - c.r110);
+    // Schedule 8
+    const pt = progressiveTax(c.r120);
+    c.bands = pt.lines;
+    c.s8_809A = pt.tax;
+    c.check = progressiveTaxCheck(c.r120);
+    c.checkOk = c.check === pt.tax;
+    c.s8_810 = c.s8_809A;
+    c.r130 = 0; c.r140 = 0; c.r150 = c.s8_810; c.r160 = 0;
+    c.r170 = c.r130 + c.r140 + c.r150 + c.r160;
+    // Schedule 7A / 9
+    c.s7_707 = sum(intr, 'ait') + sum(rent, 'wht');
+    c.s7_710 = c.s7_707;
+    c.s9_903 = sum(primary, 'apit');
+    c.s9_904 = sum(secondary, 'apit');
+    c.s9_908 = c.s7_710;
+    const p = s.paid || {};
+    c.s9b_932 = ['q1', 'q2', 'q3', 'q4', 'final'].reduce((a, k) => a + toCents(p[k]), 0);
+    c.s9b_934 = c.s9b_932;
+    c.s9_911 = c.s9b_934;
+    c.s9_912 = c.s9_903 + c.s9_904 + c.s9_908 + c.s9_911;
+    c.r180 = c.s9_912;
+    c.r190 = Math.max(0, c.r170 - c.r180);
+    c.r200 = Math.max(0, c.r180 - c.r170);
+    // Final WHT dividends (shown, not taxed again)
+    c.div_gross = sum(div, 'amount'); c.div_wht = sum(div, 'wht');
+
+    // Warnings (soft checks)
+    const w = [];
+    emp.forEach((r, i) => { if (toCents(r.apit) > toCents(r.rem)) w.push(['w_apit_gt', i + 1]); });
+    if (primary.length > 1) w.push(['w_two_primary']);
+    intr.forEach((r, i) => {
+      const a = toCents(r.amount), t = toCents(r.ait);
+      if (a && t && Math.abs(t - a * 0.10) > a * 0.005 + 100) w.push(['w_ait_rate', i + 1]);
+      if (t > a) w.push(['w_ait_gt', i + 1]);
+    });
+    div.forEach((r, i) => { const a = toCents(r.amount), t = toCents(r.wht); if (a && !t) w.push(['w_div_nowht', i + 1]); });
+    if (!c.checkOk) w.push(['w_check_fail']);
+    const bad = [];
+    const scan = (rows, keys) => (rows || []).forEach(r => keys.forEach(k => { if (isBadNumber(r[k])) bad.push(k); }));
+    scan(s.emp, ['rem', 'apit']); scan(s.int, ['amount', 'ait']); scan(s.rent, ['amount', 'wht']); scan(s.div, ['amount', 'wht']);
+    if (bad.length) w.push(['w_bad_number']);
+    c.warnings = w;
+    c.rows = { primary, secondary, emp, intr, rent, div };
+    return c;
+  }
+
+  return { compute, toCents, fmt, progressiveTax, progressiveTaxCheck, RS };
+})();
+
+
+const I18N = {
+en: {
+  app_title: 'Income tax return helper', app_sub: 'Year of Assessment 2025/2026 · individuals',
+  deadline: 'File on RAMIS by 14 December 2026', private_note: 'Your answers stay in this browser. Nothing is sent anywhere.',
+  st_start: 'Start', st_income: 'Your income', st_details: 'Your details', st_salary: 'Salary', st_interest: 'Bank interest',
+  st_rent: 'Rent', st_div: 'Dividends', st_reliefs: 'Reliefs & payments', st_assets: 'Assets & liabilities', st_review: 'Check & confirm', st_pack: 'Your filing pack',
+  next: 'Next', back: 'Back', add_row: 'Add another', remove: 'Remove', optional: 'optional', yes: 'Yes', no: 'No',
+  start_h: 'Prepare your own return, free', start_p: 'Answer a few questions about April 2025 to March 2026. We work out your tax, show every figure for you to confirm, and give you a filing pack with each RAMIS field and its value. You log in to RAMIS yourself and press Submit yourself.',
+  start_need: 'Keep these at hand: your T-10 (APIT) certificate from each employer, the tax deduction certificates from your banks, and your NIC.',
+  start_btn: 'Start', start_limit: 'This tool covers salary, bank interest, rent and dividends. It does not prepare returns with business, freelance, foreign or terminal-benefit income.',
+  income_q: 'What income did you have from 1 April 2025 to 31 March 2026?', income_tick: 'Tick everything that applies.',
+  inc_salary: 'Salary from an employer', inc_interest: 'Interest from banks or finance companies', inc_rent: 'Rent from a house, land or building',
+  inc_dividend: 'Dividends from shares', inc_solar: 'I installed rooftop solar panels (relief)', inc_paid: 'I paid income tax directly to IRD (instalments)',
+  inc_business: 'Business or freelance income', inc_foreign: 'Income from abroad', inc_terminal: 'Gratuity, pension commutation or other retirement payment',
+  inc_capgain: 'Gain from selling land, shares or other investments', inc_other: 'Other income',
+  inc_none: 'If you tick nothing, you will file a nil return.',
+  route_rec: 'Recommended for you', route_choose: 'How do you want to file?',
+  route_simplified_h: 'Simplified return', route_simplified_p: 'For salary and bank interest only. Most values are already filled in on RAMIS.',
+  route_standard_h: 'Standard return', route_standard_p: 'For rent, dividends, solar relief or tax instalments. Includes the statement of assets and liabilities.',
+  route_locked: 'Your income needs the Standard return.',
+  unsupported_h: 'This tool can’t prepare this return', unsupported_p: 'You ticked income this tool doesn’t handle yet. A wrong return can lead to penalties. IRD officers help free of charge at the head and regional offices, or call 1944.',
+  det_h: 'About you', det_english: 'Type names in English letters, as they appear on your NIC and certificates. RAMIS uses English.',
+  det_name: 'Full name', det_nic: 'NIC number', det_tin: 'TIN', det_tin_help: 'Your 9-digit Taxpayer Identification Number', det_phone: 'Mobile number', det_email: 'Email',
+  det_resident: 'Did you live in Sri Lanka for 183 days or more in this year?', det_senior: 'Are you a senior citizen (60 or over)?',
+  sal_h: 'Salary', sal_p: 'Add one entry for each employer. Copy the figures from the T-10 certificate your employer gave you.',
+  sal_type: 'Type of employment', sal_primary: 'Primary (main job)', sal_secondary: 'Secondary (other job)',
+  sal_employer: 'Employer name', sal_emp_tin: 'Employer TIN', sal_rem: 'Total remuneration for the year (Rs.)', sal_rem_help: 'On the T-10: total remuneration, including taxable benefits.',
+  sal_apit: 'APIT deducted by employer (Rs.)', sal_apit_help: 'On the T-10: total tax deducted.',
+  int_h: 'Bank interest', int_p: 'Add one entry for each bank or finance company. Use the gross interest, before tax was deducted.',
+  int_bank: 'Bank / institution', int_bank_tin: 'Bank TIN', int_cert: 'Certificate number', int_amount: 'Gross interest received (Rs.)',
+  int_ait: 'Tax deducted by the bank (AIT/WHT, Rs.)', int_ait_help: 'Usually 10% of the interest.', int_fc: 'Leave out interest on foreign currency accounts and Special Deposit Accounts. It is exempt.',
+  rent_h: 'Rent', rent_p: 'Add one entry for each property you rent out. Use the full rent received in the year.',
+  rent_prop: 'Property address', rent_tenant: 'Tenant name or TIN', rent_amount: 'Rent received for the year (Rs.)', rent_wht: 'Tax deducted by the tenant (Rs.)', rent_wht_help: 'Only if a tenant paying over Rs. 100,000 a month deducted 10%.',
+  rent_relief: '25% of your rent is automatically deducted as rent relief.',
+  div_h: 'Dividends', div_p: 'Dividends from Sri Lankan companies already had 15% final tax deducted. They are declared but not taxed again.',
+  div_co: 'Company', div_amount: 'Gross dividend (Rs.)', div_wht: 'Tax deducted (15%, Rs.)',
+  rel_h: 'Reliefs and payments', solar_h: 'Solar panel relief', solar_exp: 'Amount spent on solar panels, or loan repayments for them, this year (Rs.)', solar_help: 'Up to Rs. 600,000 can be claimed. Panels must be connected to the national grid.',
+  paid_h: 'Income tax you paid directly to IRD', paid_p: 'Only payments you made yourself for 2025/2026, not tax your employer or bank deducted.',
+  paid_q1: '1st instalment', paid_q2: '2nd instalment', paid_q3: '3rd instalment', paid_q4: '4th instalment', paid_final: 'Final payment',
+  as_h: 'Assets and liabilities at 31 March 2026', as_p: 'Required with the Standard return. These values don’t change your tax. Include assets in and outside Sri Lanka.', as_simpl: 'Not needed for the Simplified return unless RAMIS asks for it.',
+  as_property: 'Land, house or building', as_vehicle: 'Motor vehicles', as_bank: 'Bank balances and fixed deposits', as_shares: 'Shares and securities', as_cash: 'Cash in hand (Rs.)',
+  as_loan: 'Loans given', as_jewel: 'Gold, gems and jewellery', as_liab: 'Loans and other liabilities (incl. credit cards)', as_acq: 'Assets bought or received as gifts during the year', as_disp: 'Assets sold or given away during the year',
+  col_desc: 'Description / address', col_date: 'Date acquired', col_cost: 'Cost (Rs.)', col_value: 'Market value (Rs.)', col_reg: 'Registration no.', col_acct: 'Account no.',
+  col_balance: 'Balance (Rs.)', col_interest: 'Interest (Rs.)', col_count: 'Number of shares', col_amount: 'Amount (Rs.)', col_party: 'Borrower NIC/TIN', col_start: 'Start date',
+  col_repaid: 'Repaid this year (Rs.)', col_how: 'Bought / gift', col_proceeds: 'Sale proceeds (Rs.)', col_disdate: 'Date sold', col_bankname: 'Bank', col_orig: 'Original amount (Rs.)',
+  rev_h: 'Check every figure', rev_p: 'Read each section against your certificates, then confirm it. You can go back and change anything.',
+  rev_confirm: 'This section is correct', rev_edit: 'Change', rev_all: 'Confirm every section to get your filing pack.',
+  check_ok: 'Tax checked two independent ways. Both give the same result.', check_bad: 'The two tax checks disagree. Do not file. Please report this.',
+  pack_h: 'Your filing pack', pack_p: 'Every RAMIS field and its value. Log in to RAMIS, enter these, check the confirmation page, then press Submit yourself.',
+  pack_locked: 'Confirm all sections in "Check & confirm" first.',
+  dl_pdf: 'Download PDF', dl_json: 'Download data file (for the autofill extension)', dl_unavail: 'Downloads aren’t available here. Use Copy instead.', copy: 'Copy', copied: 'Copied',
+  copy_all: 'Copy everything as text',
+  docs_h: 'Documents to upload on RAMIS', docs_t10: 'T-10 (APIT) certificate from each employer', docs_wht: 'Tax deduction certificate from each bank', docs_rent: 'Rent tax deduction certificates (if any)', docs_solar: 'Solar panel invoices or loan statements', docs_paid: 'Receipts for tax payments you made',
+  file_h: 'How to file on RAMIS',
+  f1: 'Go to ird.gov.lk → e-Services → Access to e-Services → Individual Taxpayer, and log in with your TIN and PIN.',
+  f2: 'Open Return/Schedule Management → Individual Income Tax → 2025/2026.',
+  f3: 'Tick the same income sources you ticked here. RAMIS will show the Simplified or Standard return.',
+  f4: 'Enter each value from this pack in the field with the same name or cage number.',
+  f5: 'On the Confirmation page, compare every value with this pack. Save the page as PDF.',
+  f6: 'Press Submit, upload your certificates, and keep the acknowledgement.',
+  sum_h: 'Your return so far', sum_assess: 'Assessable income', sum_relief: 'Reliefs', sum_taxable: 'Taxable income', sum_tax: 'Tax payable', sum_credits: 'Tax already paid or deducted',
+  sum_pay: 'Balance to pay', sum_refund: 'Refund to claim', sum_nil: 'Nothing more to pay', sum_bands: 'Tax by band',
+  clear: 'Clear my answers', clear_sure: 'Tap again to clear everything', saved_local: 'Saved in this browser',
+  w_apit_gt: 'Employer #%: tax deducted is more than the salary. Check the figures.', w_two_primary: 'You have more than one primary employer. Usually only one job is primary.',
+  w_ait_rate: 'Bank #%: tax deducted isn’t 10% of the interest. Check the certificate.', w_ait_gt: 'Bank #%: tax deducted is more than the interest.',
+  w_div_nowht: 'Dividend #%: no tax shown as deducted. This tool can’t handle dividends without 15% WHT.', w_check_fail: 'Internal check failed. Do not use these figures.', w_bad_number: 'Some amounts aren’t valid numbers. Use digits only, like 125000.50.',
+  disclaimer: 'Prepared with a free self-help tool. You are responsible for the return you submit. Check unusual cases with IRD.'
+},
+si: {
+  app_title: 'ආදායම් බදු ප්‍රතිලාභ සහායක', app_sub: 'තක්සේරු වර්ෂය 2025/2026 · පුද්ගලයින්',
+  deadline: '2026 දෙසැම්බර් 14 ට පෙර RAMIS හරහා ගොනු කරන්න', private_note: 'ඔබේ පිළිතුරු මෙම බ්‍රව්සරයේ පමණක් රැඳේ. කිසිවක් කොතැනකටවත් යවන්නේ නැත.',
+  st_start: 'ආරම්භය', st_income: 'ඔබේ ආදායම', st_details: 'ඔබේ විස්තර', st_salary: 'වැටුප', st_interest: 'බැංකු පොලිය',
+  st_rent: 'කුලිය', st_div: 'ලාභාංශ', st_reliefs: 'සහන සහ ගෙවීම්', st_assets: 'වත්කම් සහ බැරකම්', st_review: 'පරීක්ෂා කර තහවුරු කරන්න', st_pack: 'ඔබේ ගොනු කිරීමේ පැකේජය',
+  next: 'ඊළඟ', back: 'ආපසු', add_row: 'තවත් එකක් එක් කරන්න', remove: 'ඉවත් කරන්න', optional: 'අත්‍යවශ්‍ය නොවේ', yes: 'ඔව්', no: 'නැත',
+  start_h: 'ඔබේම බදු ප්‍රතිලාභය නොමිලේ සකස් කරන්න', start_p: '2025 අප්‍රේල් සිට 2026 මාර්තු දක්වා කාලය ගැන ප්‍රශ්න කිහිපයකට පිළිතුරු දෙන්න. අපි ඔබේ බද්ද ගණනය කර, තහවුරු කිරීම සඳහා සෑම අගයක්ම පෙන්වා, RAMIS හි සෑම ක්ෂේත්‍රයක්ම සහ එහි අගය සහිත පැකේජයක් ලබා දෙමු. RAMIS වෙත ඔබම ඇතුළු වී Submit ඔබම ඔබන්න.',
+  start_need: 'මේවා අත ළඟ තබා ගන්න: එක් එක් සේවා යෝජකයාගෙන් T-10 (APIT) සහතිකය, බැංකු වලින් ලැබුණු බදු අඩු කිරීම් සහතික, සහ ඔබේ ජාතික හැඳුනුම්පත.',
+  start_btn: 'ආරම්භ කරන්න', start_limit: 'මෙම මෙවලම වැටුප, බැංකු පොලිය, කුලිය සහ ලාභාංශ සඳහා පමණි. ව්‍යාපාරික, නිදහස් සේවා, විදේශීය හෝ විශ්‍රාම ප්‍රතිලාභ ආදායම් සහිත ප්‍රතිලාභ සකස් නොකරයි.',
+  income_q: '2025 අප්‍රේල් 1 සිට 2026 මාර්තු 31 දක්වා ඔබට තිබූ ආදායම් මොනවාද?', income_tick: 'අදාළ සියල්ල සලකුණු කරන්න.',
+  inc_salary: 'සේවා යෝජකයෙකුගෙන් වැටුප', inc_interest: 'බැංකු හෝ මූල්‍ය සමාගම් වලින් පොලිය', inc_rent: 'නිවසක්, ඉඩමක් හෝ ගොඩනැගිල්ලකින් කුලිය',
+  inc_dividend: 'කොටස් වලින් ලාභාංශ', inc_solar: 'මම වහලය මත සූර්ය පැනල සවි කළෙමි (සහනය)', inc_paid: 'මම ආදායම් බද්ද සෘජුවම IRD වෙත ගෙව්වෙමි (වාරික)',
+  inc_business: 'ව්‍යාපාරික හෝ නිදහස් සේවා ආදායම', inc_foreign: 'විදේශයෙන් ලැබුණු ආදායම', inc_terminal: 'පාරිතෝෂිකය, විශ්‍රාම වැටුප් ඒකාබද්ධ කිරීම හෝ වෙනත් විශ්‍රාම ගෙවීම්',
+  inc_capgain: 'ඉඩම්, කොටස් හෝ වෙනත් ආයෝජන විකිණීමෙන් ලාභය', inc_other: 'වෙනත් ආදායම',
+  inc_none: 'කිසිවක් සලකුණු නොකළහොත්, ඔබ ශුන්‍ය ප්‍රතිලාභයක් ගොනු කරනු ඇත.',
+  route_rec: 'ඔබට නිර්දේශිතයි', route_choose: 'ඔබ ගොනු කිරීමට කැමති ආකාරය?',
+  route_simplified_h: 'සරල කළ ප්‍රතිලාභය', route_simplified_p: 'වැටුප සහ බැංකු පොලිය පමණක් සඳහා. බොහෝ අගයන් RAMIS හි දැනටමත් පුරවා ඇත.',
+  route_standard_h: 'සම්මත ප්‍රතිලාභය', route_standard_p: 'කුලිය, ලාභාංශ, සූර්ය සහනය හෝ බදු වාරික සඳහා. වත්කම් සහ බැරකම් ප්‍රකාශය ද ඇතුළත් වේ.',
+  route_locked: 'ඔබේ ආදායම සඳහා සම්මත ප්‍රතිලාභය අවශ්‍යයි.',
+  unsupported_h: 'මෙම මෙවලමට මෙම ප්‍රතිලාභය සකස් කළ නොහැක', unsupported_p: 'මෙම මෙවලම තවම නොසලකන ආදායමක් ඔබ සලකුණු කළා. වැරදි ප්‍රතිලාභයක් දඩ වලට හේතු විය හැක. ප්‍රධාන සහ ප්‍රාදේශීය කාර්යාල වල IRD නිලධාරීන් නොමිලේ උදව් කරයි, නැතහොත් 1944 අමතන්න.',
+  det_h: 'ඔබ ගැන', det_english: 'ඔබේ හැඳුනුම්පතේ සහ සහතිකවල ඇති පරිදි නම් ඉංග්‍රීසි අකුරින් ලියන්න. RAMIS ඉංග්‍රීසි භාවිතා කරයි.',
+  det_name: 'සම්පූර්ණ නම', det_nic: 'ජාතික හැඳුනුම්පත් අංකය', det_tin: 'TIN', det_tin_help: 'ඔබේ ඉලක්කම් 9 කින් යුත් බදු ගෙවන්නාගේ හඳුනාගැනීමේ අංකය', det_phone: 'ජංගම දුරකථන අංකය', det_email: 'ඊමේල්',
+  det_resident: 'මෙම වර්ෂයේ දින 183 ක් හෝ ඊට වැඩි කාලයක් ඔබ ශ්‍රී ලංකාවේ ජීවත් වූවාද?', det_senior: 'ඔබ ජ්‍යෙෂ්ඨ පුරවැසියෙක්ද (60 හෝ ඊට වැඩි)?',
+  sal_h: 'වැටුප', sal_p: 'එක් එක් සේවා යෝජකයා සඳහා එක් සටහනක් එක් කරන්න. ඔබේ සේවා යෝජකයා දුන් T-10 සහතිකයෙන් අගයන් පිටපත් කරන්න.',
+  sal_type: 'රැකියා වර්ගය', sal_primary: 'ප්‍රාථමික (ප්‍රධාන රැකියාව)', sal_secondary: 'ද්විතීයික (වෙනත් රැකියාව)',
+  sal_employer: 'සේවා යෝජකයාගේ නම', sal_emp_tin: 'සේවා යෝජකයාගේ TIN', sal_rem: 'වර්ෂය සඳහා මුළු පාරිශ්‍රමිකය (රු.)', sal_rem_help: 'T-10 හි: බදු අය කළ හැකි ප්‍රතිලාභ ඇතුළු මුළු පාරිශ්‍රමිකය.',
+  sal_apit: 'සේවා යෝජකයා අඩු කළ APIT (රු.)', sal_apit_help: 'T-10 හි: අඩු කළ මුළු බද්ද.',
+  int_h: 'බැංකු පොලිය', int_p: 'එක් එක් බැංකුව හෝ මූල්‍ය සමාගම සඳහා එක් සටහනක් එක් කරන්න. බදු අඩු කිරීමට පෙර මුළු පොලිය භාවිතා කරන්න.',
+  int_bank: 'බැංකුව / ආයතනය', int_bank_tin: 'බැංකුවේ TIN', int_cert: 'සහතික අංකය', int_amount: 'ලැබුණු මුළු පොලිය (රු.)',
+  int_ait: 'බැංකුව අඩු කළ බද්ද (AIT/WHT, රු.)', int_ait_help: 'සාමාන්‍යයෙන් පොලියෙන් 10%.', int_fc: 'විදේශ මුදල් ගිණුම් සහ විශේෂ තැන්පතු ගිණුම් වල පොලිය ඇතුළත් නොකරන්න. එය නිදහස් කර ඇත.',
+  rent_h: 'කුලිය', rent_p: 'ඔබ කුලියට දෙන එක් එක් දේපළ සඳහා එක් සටහනක් එක් කරන්න. වර්ෂය තුළ ලැබුණු මුළු කුලිය භාවිතා කරන්න.',
+  rent_prop: 'දේපළ ලිපිනය', rent_tenant: 'කුලී නිවැසියාගේ නම හෝ TIN', rent_amount: 'වර්ෂය සඳහා ලැබුණු කුලිය (රු.)', rent_wht: 'කුලී නිවැසියා අඩු කළ බද්ද (රු.)', rent_wht_help: 'මසකට රු. 100,000 ට වැඩි ගෙවන කුලී නිවැසියෙක් 10% ක් අඩු කළේ නම් පමණි.',
+  rent_relief: 'ඔබේ කුලියෙන් 25% ක් කුලී සහනය ලෙස ස්වයංක්‍රීයව අඩු කෙරේ.',
+  div_h: 'ලාභාංශ', div_p: 'ශ්‍රී ලංකා සමාගම් වල ලාභාංශ වලින් 15% අවසාන බද්ද දැනටමත් අඩු කර ඇත. ඒවා ප්‍රකාශ කළ යුතු නමුත් නැවත බදු අය නොකෙරේ.',
+  div_co: 'සමාගම', div_amount: 'මුළු ලාභාංශය (රු.)', div_wht: 'අඩු කළ බද්ද (15%, රු.)',
+  rel_h: 'සහන සහ ගෙවීම්', solar_h: 'සූර්ය පැනල සහනය', solar_exp: 'මෙම වර්ෂයේ සූර්ය පැනල සඳහා වියදම් කළ මුදල, හෝ ඒ සඳහා ණය ආපසු ගෙවීම් (රු.)', solar_help: 'රු. 600,000 දක්වා ඉල්ලුම් කළ හැක. පැනල ජාතික විදුලි පද්ධතියට සම්බන්ධ විය යුතුය.',
+  paid_h: 'ඔබ සෘජුවම IRD වෙත ගෙවූ ආදායම් බද්ද', paid_p: '2025/2026 සඳහා ඔබම කළ ගෙවීම් පමණි. සේවා යෝජකයා හෝ බැංකුව අඩු කළ බද්ද නොවේ.',
+  paid_q1: '1 වන වාරිකය', paid_q2: '2 වන වාරිකය', paid_q3: '3 වන වාරිකය', paid_q4: '4 වන වාරිකය', paid_final: 'අවසාන ගෙවීම',
+  as_h: '2026 මාර්තු 31 දිනට වත්කම් සහ බැරකම්', as_p: 'සම්මත ප්‍රතිලාභය සමඟ අවශ්‍යයි. මෙම අගයන් ඔබේ බද්ද වෙනස් නොකරයි. ශ්‍රී ලංකාවේ සහ විදේශයේ වත්කම් ඇතුළත් කරන්න.', as_simpl: 'RAMIS ඉල්ලන්නේ නැත්නම් සරල කළ ප්‍රතිලාභය සඳහා අවශ්‍ය නොවේ.',
+  as_property: 'ඉඩම්, නිවාස හෝ ගොඩනැගිලි', as_vehicle: 'මෝටර් වාහන', as_bank: 'බැංකු ශේෂ සහ ස්ථාවර තැන්පතු', as_shares: 'කොටස් සහ සුරැකුම්පත්', as_cash: 'අතැති මුදල් (රු.)',
+  as_loan: 'දුන් ණය', as_jewel: 'රත්රන්, මැණික් සහ ස්වර්ණාභරණ', as_liab: 'ණය සහ වෙනත් බැරකම් (ණය කාඩ්පත් ඇතුළුව)', as_acq: 'වර්ෂය තුළ මිලදී ගත් හෝ තෑගි ලෙස ලැබුණු වත්කම්', as_disp: 'වර්ෂය තුළ විකුණූ හෝ දුන් වත්කම්',
+  col_desc: 'විස්තරය / ලිපිනය', col_date: 'ලබාගත් දිනය', col_cost: 'පිරිවැය (රු.)', col_value: 'වෙළඳපොළ වටිනාකම (රු.)', col_reg: 'ලියාපදිංචි අංකය', col_acct: 'ගිණුම් අංකය',
+  col_balance: 'ශේෂය (රු.)', col_interest: 'පොලිය (රු.)', col_count: 'කොටස් ගණන', col_amount: 'මුදල (රු.)', col_party: 'ණයගැතියාගේ NIC/TIN', col_start: 'ආරම්භක දිනය',
+  col_repaid: 'මෙම වර්ෂයේ ආපසු ගෙවූ (රු.)', col_how: 'මිලදී ගත් / තෑග්ග', col_proceeds: 'විකුණුම් මුදල (රු.)', col_disdate: 'විකුණූ දිනය', col_bankname: 'බැංකුව', col_orig: 'මුල් මුදල (රු.)',
+  rev_h: 'සෑම අගයක්ම පරීක්ෂා කරන්න', rev_p: 'එක් එක් කොටස ඔබේ සහතික සමඟ සසඳා, පසුව තහවුරු කරන්න. ඕනෑම දෙයක් වෙනස් කිරීමට ආපසු යා හැක.',
+  rev_confirm: 'මෙම කොටස නිවැරදියි', rev_edit: 'වෙනස් කරන්න', rev_all: 'ගොනු කිරීමේ පැකේජය ලබා ගැනීමට සියලු කොටස් තහවුරු කරන්න.',
+  check_ok: 'බද්ද ස්වාධීන ක්‍රම දෙකකින් පරීක්ෂා කළා. දෙකම එකම ප්‍රතිඵලය දෙයි.', check_bad: 'බදු පරීක්ෂා දෙක එකඟ නොවේ. ගොනු නොකරන්න. කරුණාකර මෙය දන්වන්න.',
+  pack_h: 'ඔබේ ගොනු කිරීමේ පැකේජය', pack_p: 'RAMIS හි සෑම ක්ෂේත්‍රයක්ම සහ එහි අගය. RAMIS වෙත ඇතුළු වී, මේවා ඇතුළත් කර, තහවුරු කිරීමේ පිටුව පරීක්ෂා කර, Submit ඔබම ඔබන්න.',
+  pack_locked: 'පළමුව "පරීක්ෂා කර තහවුරු කරන්න" හි සියලු කොටස් තහවුරු කරන්න.',
+  dl_pdf: 'PDF බාගන්න', dl_json: 'දත්ත ගොනුව බාගන්න (ස්වයං-පිරවුම් දිගුව සඳහා)', dl_unavail: 'මෙහි බාගැනීම් ලබා ගත නොහැක. ඒ වෙනුවට පිටපත් කරන්න.', copy: 'පිටපත් කරන්න', copied: 'පිටපත් විය',
+  copy_all: 'සියල්ල පෙළ ලෙස පිටපත් කරන්න',
+  docs_h: 'RAMIS හි උඩුගත කළ යුතු ලේඛන', docs_t10: 'එක් එක් සේවා යෝජකයාගෙන් T-10 (APIT) සහතිකය', docs_wht: 'එක් එක් බැංකුවෙන් බදු අඩු කිරීම් සහතිකය', docs_rent: 'කුලී බදු අඩු කිරීම් සහතික (තිබේ නම්)', docs_solar: 'සූර්ය පැනල ඉන්වොයිස් හෝ ණය ප්‍රකාශ', docs_paid: 'ඔබ කළ බදු ගෙවීම් සඳහා රිසිට්පත්',
+  file_h: 'RAMIS හි ගොනු කරන ආකාරය',
+  f1: 'ird.gov.lk → e-Services → Access to e-Services → Individual Taxpayer වෙත ගොස්, ඔබේ TIN සහ PIN සමඟ ඇතුළු වන්න.',
+  f2: 'Return/Schedule Management → Individual Income Tax → 2025/2026 විවෘත කරන්න.',
+  f3: 'මෙහි ඔබ සලකුණු කළ ආදායම් මූලාශ්‍රම සලකුණු කරන්න. RAMIS සරල කළ හෝ සම්මත ප්‍රතිලාභය පෙන්වයි.',
+  f4: 'මෙම පැකේජයේ සෑම අගයක්ම එකම නම හෝ කූඩු අංකය සහිත ක්ෂේත්‍රයේ ඇතුළත් කරන්න.',
+  f5: 'තහවුරු කිරීමේ පිටුවේ, සෑම අගයක්ම මෙම පැකේජය සමඟ සසඳන්න. පිටුව PDF ලෙස සුරකින්න.',
+  f6: 'Submit ඔබා, ඔබේ සහතික උඩුගත කර, පිළිගැනීම තබා ගන්න.',
+  sum_h: 'මෙතෙක් ඔබේ ප්‍රතිලාභය', sum_assess: 'තක්සේරු කළ හැකි ආදායම', sum_relief: 'සහන', sum_taxable: 'බදු අය කළ හැකි ආදායම', sum_tax: 'ගෙවිය යුතු බද්ද', sum_credits: 'දැනටමත් ගෙවූ හෝ අඩු කළ බද්ද',
+  sum_pay: 'ගෙවිය යුතු ශේෂය', sum_refund: 'ඉල්ලුම් කළ හැකි ආපසු ගෙවීම', sum_nil: 'තවත් ගෙවීමට කිසිවක් නැත', sum_bands: 'පරාසය අනුව බද්ද',
+  clear: 'මගේ පිළිතුරු මකන්න', clear_sure: 'සියල්ල මැකීමට නැවත ඔබන්න', saved_local: 'මෙම බ්‍රව්සරයේ සුරකින ලදී',
+  w_apit_gt: 'සේවා යෝජක #%: අඩු කළ බද්ද වැටුපට වඩා වැඩියි. අගයන් පරීක්ෂා කරන්න.', w_two_primary: 'ඔබට ප්‍රාථමික සේවා යෝජකයන් එකකට වඩා ඇත. සාමාන්‍යයෙන් එක් රැකියාවක් පමණක් ප්‍රාථමික වේ.',
+  w_ait_rate: 'බැංකුව #%: අඩු කළ බද්ද පොලියෙන් 10% නොවේ. සහතිකය පරීක්ෂා කරන්න.', w_ait_gt: 'බැංකුව #%: අඩු කළ බද්ද පොලියට වඩා වැඩියි.',
+  w_div_nowht: 'ලාභාංශ #%: අඩු කළ බද්දක් පෙන්වා නැත. 15% WHT නොමැති ලාභාංශ මෙම මෙවලමට හැසිරවිය නොහැක.', w_check_fail: 'අභ්‍යන්තර පරීක්ෂාව අසාර්ථකයි. මෙම අගයන් භාවිතා නොකරන්න.', w_bad_number: 'සමහර මුදල් වලංගු අංක නොවේ. 125000.50 වැනි ඉලක්කම් පමණක් භාවිතා කරන්න.',
+  disclaimer: 'නොමිලේ ලබා දෙන ස්වයං-උපකාරක මෙවලමකින් සකස් කරන ලදී. ඔබ ඉදිරිපත් කරන ප්‍රතිලාභය ඔබේ වගකීමයි. අසාමාන්‍ය අවස්ථා IRD සමඟ පරීක්ෂා කරන්න.'
+},
+ta: {
+  app_title: 'வருமான வரி அறிக்கை உதவியாளர்', app_sub: 'மதிப்பீட்டு ஆண்டு 2025/2026 · தனிநபர்கள்',
+  deadline: '2026 டிசம்பர் 14 க்குள் RAMIS இல் தாக்கல் செய்யுங்கள்', private_note: 'உங்கள் பதில்கள் இந்த உலாவியில் மட்டுமே இருக்கும். எதுவும் எங்கும் அனுப்பப்படாது.',
+  st_start: 'தொடக்கம்', st_income: 'உங்கள் வருமானம்', st_details: 'உங்கள் விவரங்கள்', st_salary: 'சம்பளம்', st_interest: 'வங்கி வட்டி',
+  st_rent: 'வாடகை', st_div: 'பங்குலாபம்', st_reliefs: 'நிவாரணங்கள் மற்றும் கொடுப்பனவுகள்', st_assets: 'சொத்துக்கள் மற்றும் பொறுப்புகள்', st_review: 'சரிபார்த்து உறுதிப்படுத்தவும்', st_pack: 'உங்கள் தாக்கல் தொகுப்பு',
+  next: 'அடுத்து', back: 'பின்', add_row: 'மேலும் ஒன்றைச் சேர்', remove: 'நீக்கு', optional: 'விருப்பத்தேர்வு', yes: 'ஆம்', no: 'இல்லை',
+  start_h: 'உங்கள் அறிக்கையை நீங்களே இலவசமாகத் தயாரியுங்கள்', start_p: '2025 ஏப்ரல் முதல் 2026 மார்ச் வரையிலான சில கேள்விகளுக்குப் பதிலளியுங்கள். நாங்கள் உங்கள் வரியைக் கணக்கிட்டு, உறுதிப்படுத்த ஒவ்வொரு தொகையையும் காட்டி, RAMIS இன் ஒவ்வொரு புலமும் அதன் மதிப்பும் கொண்ட தொகுப்பை வழங்குவோம். RAMIS இல் நீங்களே உள்நுழைந்து Submit ஐ நீங்களே அழுத்துங்கள்.',
+  start_need: 'இவற்றை அருகில் வைத்திருங்கள்: ஒவ்வொரு முதலாளியிடமிருந்தும் T-10 (APIT) சான்றிதழ், வங்கிகளின் வரிக் கழிவுச் சான்றிதழ்கள், உங்கள் தேசிய அடையாள அட்டை.',
+  start_btn: 'தொடங்கு', start_limit: 'இந்தக் கருவி சம்பளம், வங்கி வட்டி, வாடகை மற்றும் பங்குலாபம் ஆகியவற்றுக்கு மட்டுமே. வணிக, சுயதொழில், வெளிநாட்டு அல்லது ஓய்வூதியப் பலன் வருமானம் உள்ள அறிக்கைகளைத் தயாரிக்காது.',
+  income_q: '2025 ஏப்ரல் 1 முதல் 2026 மார்ச் 31 வரை உங்களுக்கு என்ன வருமானம் இருந்தது?', income_tick: 'பொருந்தும் அனைத்தையும் தேர்ந்தெடுக்கவும்.',
+  inc_salary: 'முதலாளியிடமிருந்து சம்பளம்', inc_interest: 'வங்கிகள் அல்லது நிதி நிறுவனங்களிடமிருந்து வட்டி', inc_rent: 'வீடு, நிலம் அல்லது கட்டடத்திலிருந்து வாடகை',
+  inc_dividend: 'பங்குகளிலிருந்து பங்குலாபம்', inc_solar: 'நான் கூரையில் சூரிய மின்கலங்களைப் பொருத்தினேன் (நிவாரணம்)', inc_paid: 'நான் வருமான வரியை நேரடியாக IRD க்குச் செலுத்தினேன் (தவணைகள்)',
+  inc_business: 'வணிக அல்லது சுயதொழில் வருமானம்', inc_foreign: 'வெளிநாட்டிலிருந்து வருமானம்', inc_terminal: 'பணிக்கொடை, ஓய்வூதிய மாற்றம் அல்லது பிற ஓய்வுக் கொடுப்பனவு',
+  inc_capgain: 'நிலம், பங்குகள் அல்லது பிற முதலீடுகளை விற்றதால் இலாபம்', inc_other: 'பிற வருமானம்',
+  inc_none: 'எதையும் தேர்ந்தெடுக்காவிட்டால், நீங்கள் பூஜ்ய அறிக்கையைத் தாக்கல் செய்வீர்கள்.',
+  route_rec: 'உங்களுக்குப் பரிந்துரைக்கப்படுவது', route_choose: 'நீங்கள் எவ்வாறு தாக்கல் செய்ய விரும்புகிறீர்கள்?',
+  route_simplified_h: 'எளிமைப்படுத்தப்பட்ட அறிக்கை', route_simplified_p: 'சம்பளம் மற்றும் வங்கி வட்டிக்கு மட்டும். பெரும்பாலான மதிப்புகள் RAMIS இல் ஏற்கனவே நிரப்பப்பட்டுள்ளன.',
+  route_standard_h: 'நிலையான அறிக்கை', route_standard_p: 'வாடகை, பங்குலாபம், சூரிய நிவாரணம் அல்லது வரித் தவணைகளுக்கு. சொத்துக்கள் மற்றும் பொறுப்புகள் அறிக்கையும் அடங்கும்.',
+  route_locked: 'உங்கள் வருமானத்திற்கு நிலையான அறிக்கை தேவை.',
+  unsupported_h: 'இந்தக் கருவியால் இந்த அறிக்கையைத் தயாரிக்க முடியாது', unsupported_p: 'இந்தக் கருவி இன்னும் கையாளாத வருமானத்தைத் தேர்ந்தெடுத்துள்ளீர்கள். தவறான அறிக்கை அபராதங்களுக்கு வழிவகுக்கும். தலைமை மற்றும் பிராந்திய அலுவலகங்களில் IRD அதிகாரிகள் இலவசமாக உதவுவார்கள், அல்லது 1944 ஐ அழையுங்கள்.',
+  det_h: 'உங்களைப் பற்றி', det_english: 'பெயர்களை உங்கள் அடையாள அட்டை மற்றும் சான்றிதழ்களில் உள்ளவாறு ஆங்கில எழுத்துகளில் தட்டச்சு செய்யுங்கள். RAMIS ஆங்கிலத்தைப் பயன்படுத்துகிறது.',
+  det_name: 'முழுப் பெயர்', det_nic: 'தேசிய அடையாள அட்டை எண்', det_tin: 'TIN', det_tin_help: 'உங்கள் 9 இலக்க வரி செலுத்துவோர் அடையாள எண்', det_phone: 'கைபேசி எண்', det_email: 'மின்னஞ்சல்',
+  det_resident: 'இந்த ஆண்டில் 183 நாட்கள் அல்லது அதற்கு மேல் இலங்கையில் வசித்தீர்களா?', det_senior: 'நீங்கள் மூத்த குடிமகனா (60 அல்லது அதற்கு மேல்)?',
+  sal_h: 'சம்பளம்', sal_p: 'ஒவ்வொரு முதலாளிக்கும் ஒரு பதிவைச் சேர்க்கவும். உங்கள் முதலாளி வழங்கிய T-10 சான்றிதழிலிருந்து தொகைகளை நகலெடுக்கவும்.',
+  sal_type: 'வேலை வகை', sal_primary: 'முதன்மை (பிரதான வேலை)', sal_secondary: 'இரண்டாம் நிலை (பிற வேலை)',
+  sal_employer: 'முதலாளியின் பெயர்', sal_emp_tin: 'முதலாளியின் TIN', sal_rem: 'ஆண்டுக்கான மொத்த ஊதியம் (ரூ.)', sal_rem_help: 'T-10 இல்: வரி விதிக்கத்தக்க நன்மைகள் உட்பட மொத்த ஊதியம்.',
+  sal_apit: 'முதலாளி கழித்த APIT (ரூ.)', sal_apit_help: 'T-10 இல்: கழிக்கப்பட்ட மொத்த வரி.',
+  int_h: 'வங்கி வட்டி', int_p: 'ஒவ்வொரு வங்கி அல்லது நிதி நிறுவனத்திற்கும் ஒரு பதிவைச் சேர்க்கவும். வரி கழிப்பதற்கு முந்தைய மொத்த வட்டியைப் பயன்படுத்தவும்.',
+  int_bank: 'வங்கி / நிறுவனம்', int_bank_tin: 'வங்கியின் TIN', int_cert: 'சான்றிதழ் எண்', int_amount: 'பெற்ற மொத்த வட்டி (ரூ.)',
+  int_ait: 'வங்கி கழித்த வரி (AIT/WHT, ரூ.)', int_ait_help: 'பொதுவாக வட்டியின் 10%.', int_fc: 'வெளிநாட்டு நாணயக் கணக்குகள் மற்றும் விசேட வைப்புக் கணக்குகளின் வட்டியைச் சேர்க்க வேண்டாம். அது விலக்களிக்கப்பட்டது.',
+  rent_h: 'வாடகை', rent_p: 'நீங்கள் வாடகைக்கு விடும் ஒவ்வொரு சொத்திற்கும் ஒரு பதிவைச் சேர்க்கவும். ஆண்டில் பெற்ற முழு வாடகையைப் பயன்படுத்தவும்.',
+  rent_prop: 'சொத்தின் முகவரி', rent_tenant: 'குத்தகைதாரரின் பெயர் அல்லது TIN', rent_amount: 'ஆண்டுக்குப் பெற்ற வாடகை (ரூ.)', rent_wht: 'குத்தகைதாரர் கழித்த வரி (ரூ.)', rent_wht_help: 'மாதம் ரூ. 100,000 க்கு மேல் செலுத்தும் குத்தகைதாரர் 10% கழித்திருந்தால் மட்டும்.',
+  rent_relief: 'உங்கள் வாடகையின் 25% வாடகை நிவாரணமாகத் தானாகக் கழிக்கப்படும்.',
+  div_h: 'பங்குலாபம்', div_p: 'இலங்கை நிறுவனங்களின் பங்குலாபத்தில் 15% இறுதி வரி ஏற்கனவே கழிக்கப்பட்டுள்ளது. அவை அறிவிக்கப்பட வேண்டும், ஆனால் மீண்டும் வரி விதிக்கப்படாது.',
+  div_co: 'நிறுவனம்', div_amount: 'மொத்தப் பங்குலாபம் (ரூ.)', div_wht: 'கழிக்கப்பட்ட வரி (15%, ரூ.)',
+  rel_h: 'நிவாரணங்கள் மற்றும் கொடுப்பனவுகள்', solar_h: 'சூரிய மின்கல நிவாரணம்', solar_exp: 'இந்த ஆண்டு சூரிய மின்கலங்களுக்குச் செலவிட்ட தொகை அல்லது அவற்றுக்கான கடன் மீளச்செலுத்தல்கள் (ரூ.)', solar_help: 'ரூ. 600,000 வரை கோரலாம். மின்கலங்கள் தேசிய மின் கட்டமைப்புடன் இணைக்கப்பட்டிருக்க வேண்டும்.',
+  paid_h: 'நீங்கள் நேரடியாக IRD க்குச் செலுத்திய வருமான வரி', paid_p: '2025/2026 க்கு நீங்களே செலுத்தியவை மட்டும், முதலாளி அல்லது வங்கி கழித்த வரி அல்ல.',
+  paid_q1: '1வது தவணை', paid_q2: '2வது தவணை', paid_q3: '3வது தவணை', paid_q4: '4வது தவணை', paid_final: 'இறுதிக் கொடுப்பனவு',
+  as_h: '2026 மார்ச் 31 இல் சொத்துக்கள் மற்றும் பொறுப்புகள்', as_p: 'நிலையான அறிக்கையுடன் தேவை. இந்த மதிப்புகள் உங்கள் வரியை மாற்றாது. இலங்கையிலும் வெளிநாட்டிலும் உள்ள சொத்துக்களைச் சேர்க்கவும்.', as_simpl: 'RAMIS கேட்காவிட்டால் எளிமைப்படுத்தப்பட்ட அறிக்கைக்குத் தேவையில்லை.',
+  as_property: 'நிலம், வீடு அல்லது கட்டடம்', as_vehicle: 'மோட்டார் வாகனங்கள்', as_bank: 'வங்கி மீதிகள் மற்றும் நிலையான வைப்புகள்', as_shares: 'பங்குகள் மற்றும் பிணையங்கள்', as_cash: 'கையிருப்புப் பணம் (ரூ.)',
+  as_loan: 'வழங்கிய கடன்கள்', as_jewel: 'தங்கம், இரத்தினங்கள் மற்றும் நகைகள்', as_liab: 'கடன்கள் மற்றும் பிற பொறுப்புகள் (கடன் அட்டைகள் உட்பட)', as_acq: 'ஆண்டில் வாங்கிய அல்லது அன்பளிப்பாகப் பெற்ற சொத்துக்கள்', as_disp: 'ஆண்டில் விற்ற அல்லது வழங்கிய சொத்துக்கள்',
+  col_desc: 'விவரம் / முகவரி', col_date: 'பெற்ற திகதி', col_cost: 'செலவு (ரூ.)', col_value: 'சந்தை மதிப்பு (ரூ.)', col_reg: 'பதிவு எண்', col_acct: 'கணக்கு எண்',
+  col_balance: 'மீதி (ரூ.)', col_interest: 'வட்டி (ரூ.)', col_count: 'பங்குகளின் எண்ணிக்கை', col_amount: 'தொகை (ரூ.)', col_party: 'கடன் பெற்றவரின் NIC/TIN', col_start: 'தொடக்கத் திகதி',
+  col_repaid: 'இந்த ஆண்டு மீளச்செலுத்தியது (ரூ.)', col_how: 'வாங்கியது / அன்பளிப்பு', col_proceeds: 'விற்பனைத் தொகை (ரூ.)', col_disdate: 'விற்ற திகதி', col_bankname: 'வங்கி', col_orig: 'ஆரம்பத் தொகை (ரூ.)',
+  rev_h: 'ஒவ்வொரு தொகையையும் சரிபாருங்கள்', rev_p: 'ஒவ்வொரு பகுதியையும் உங்கள் சான்றிதழ்களுடன் ஒப்பிட்டு, பின்னர் உறுதிப்படுத்தவும். எதையும் மாற்ற நீங்கள் திரும்பிச் செல்லலாம்.',
+  rev_confirm: 'இந்தப் பகுதி சரியானது', rev_edit: 'மாற்று', rev_all: 'தாக்கல் தொகுப்பைப் பெற அனைத்துப் பகுதிகளையும் உறுதிப்படுத்தவும்.',
+  check_ok: 'வரி இரண்டு தனித்த முறைகளில் சரிபார்க்கப்பட்டது. இரண்டும் ஒரே முடிவைத் தருகின்றன.', check_bad: 'இரண்டு வரிச் சரிபார்ப்புகளும் பொருந்தவில்லை. தாக்கல் செய்ய வேண்டாம். தயவுசெய்து இதைத் தெரிவிக்கவும்.',
+  pack_h: 'உங்கள் தாக்கல் தொகுப்பு', pack_p: 'RAMIS இன் ஒவ்வொரு புலமும் அதன் மதிப்பும். RAMIS இல் உள்நுழைந்து, இவற்றை உள்ளிட்டு, உறுதிப்படுத்தல் பக்கத்தைச் சரிபார்த்து, Submit ஐ நீங்களே அழுத்துங்கள்.',
+  pack_locked: 'முதலில் "சரிபார்த்து உறுதிப்படுத்தவும்" இல் அனைத்துப் பகுதிகளையும் உறுதிப்படுத்தவும்.',
+  dl_pdf: 'PDF ஐப் பதிவிறக்கு', dl_json: 'தரவுக் கோப்பைப் பதிவிறக்கு (தானியங்கு நிரப்பல் நீட்டிப்புக்கு)', dl_unavail: 'இங்கு பதிவிறக்கம் கிடைக்கவில்லை. பதிலாக நகலெடுக்கவும்.', copy: 'நகலெடு', copied: 'நகலெடுக்கப்பட்டது',
+  copy_all: 'அனைத்தையும் உரையாக நகலெடு',
+  docs_h: 'RAMIS இல் பதிவேற்ற வேண்டிய ஆவணங்கள்', docs_t10: 'ஒவ்வொரு முதலாளியிடமிருந்தும் T-10 (APIT) சான்றிதழ்', docs_wht: 'ஒவ்வொரு வங்கியிடமிருந்தும் வரிக் கழிவுச் சான்றிதழ்', docs_rent: 'வாடகை வரிக் கழிவுச் சான்றிதழ்கள் (இருந்தால்)', docs_solar: 'சூரிய மின்கல விலைப்பட்டியல்கள் அல்லது கடன் அறிக்கைகள்', docs_paid: 'நீங்கள் செலுத்திய வரிக்கான பற்றுச்சீட்டுகள்',
+  file_h: 'RAMIS இல் தாக்கல் செய்யும் முறை',
+  f1: 'ird.gov.lk → e-Services → Access to e-Services → Individual Taxpayer க்குச் சென்று, உங்கள் TIN மற்றும் PIN மூலம் உள்நுழையுங்கள்.',
+  f2: 'Return/Schedule Management → Individual Income Tax → 2025/2026 ஐத் திறக்கவும்.',
+  f3: 'இங்கே தேர்ந்தெடுத்த அதே வருமான மூலங்களைத் தேர்ந்தெடுக்கவும். RAMIS எளிமைப்படுத்தப்பட்ட அல்லது நிலையான அறிக்கையைக் காட்டும்.',
+  f4: 'இந்தத் தொகுப்பின் ஒவ்வொரு மதிப்பையும் அதே பெயர் அல்லது கூண்டு எண் கொண்ட புலத்தில் உள்ளிடவும்.',
+  f5: 'உறுதிப்படுத்தல் பக்கத்தில், ஒவ்வொரு மதிப்பையும் இந்தத் தொகுப்புடன் ஒப்பிடவும். பக்கத்தை PDF ஆகச் சேமிக்கவும்.',
+  f6: 'Submit ஐ அழுத்தி, சான்றிதழ்களைப் பதிவேற்றி, ஒப்புகையை வைத்திருங்கள்.',
+  sum_h: 'இதுவரை உங்கள் அறிக்கை', sum_assess: 'மதிப்பிடக்கூடிய வருமானம்', sum_relief: 'நிவாரணங்கள்', sum_taxable: 'வரி விதிக்கத்தக்க வருமானம்', sum_tax: 'செலுத்த வேண்டிய வரி', sum_credits: 'ஏற்கனவே செலுத்திய அல்லது கழிக்கப்பட்ட வரி',
+  sum_pay: 'செலுத்த வேண்டிய மீதி', sum_refund: 'கோரக்கூடிய மீளளிப்பு', sum_nil: 'மேலும் செலுத்த எதுவுமில்லை', sum_bands: 'படிநிலை வாரியாக வரி',
+  clear: 'என் பதில்களை அழி', clear_sure: 'அனைத்தையும் அழிக்க மீண்டும் அழுத்தவும்', saved_local: 'இந்த உலாவியில் சேமிக்கப்பட்டது',
+  w_apit_gt: 'முதலாளி #%: கழிக்கப்பட்ட வரி சம்பளத்தை விட அதிகம். தொகைகளைச் சரிபாருங்கள்.', w_two_primary: 'உங்களுக்கு ஒன்றுக்கு மேற்பட்ட முதன்மை முதலாளிகள் உள்ளனர். பொதுவாக ஒரு வேலை மட்டுமே முதன்மையானது.',
+  w_ait_rate: 'வங்கி #%: கழிக்கப்பட்ட வரி வட்டியின் 10% அல்ல. சான்றிதழைச் சரிபாருங்கள்.', w_ait_gt: 'வங்கி #%: கழிக்கப்பட்ட வரி வட்டியை விட அதிகம்.',
+  w_div_nowht: 'பங்குலாபம் #%: கழிக்கப்பட்ட வரி காட்டப்படவில்லை. 15% WHT இல்லாத பங்குலாபத்தை இந்தக் கருவியால் கையாள முடியாது.', w_check_fail: 'உள் சரிபார்ப்பு தோல்வியடைந்தது. இந்தத் தொகைகளைப் பயன்படுத்த வேண்டாம்.', w_bad_number: 'சில தொகைகள் சரியான எண்கள் அல்ல. 125000.50 போன்ற இலக்கங்களை மட்டும் பயன்படுத்தவும்.',
+  disclaimer: 'இலவச சுய உதவிக் கருவியால் தயாரிக்கப்பட்டது. நீங்கள் சமர்ப்பிக்கும் அறிக்கைக்கு நீங்களே பொறுப்பு. அசாதாரண நிலைமைகளை IRD உடன் சரிபாருங்கள்.'
+}};
+
+const I18N_SITE = {
+en: { brand: 'TaxSelf LK', nav_how: 'How it works', nav_faq: 'Questions', nav_start: 'Start now',
+  hero_tag: 'Sri Lanka income tax', hero_h: 'File your own income tax return. Free.', hero_h1: 'File your own income tax return.', hero_h2: 'Free.', hero_p: 'Answer simple questions about your income. We calculate your tax, you check every figure, and you get a ready filing pack for RAMIS. No tax agent fees.',
+  hero_cta: 'Start my return', hero_lock: 'Your answers stay on this device. Nothing is uploaded.', hero_dead: 'Deadline extended to 14 December 2026',
+  how_h: 'How it works', how1_h: 'Answer', how1_p: 'Tell us your salary, bank interest and other income from your certificates.', how2_h: 'Confirm', how2_p: 'Check every section and confirm it. Tax is calculated two independent ways.', how3_h: 'File', how3_p: 'Copy each value into RAMIS, check, and press Submit yourself.',
+  contents: 'Steps', step_of: 'Step {a} of {b}', s_not: 'Not started', s_now: 'In progress', s_done: 'Done', s_conf: 'Confirmed', all_opt: 'Your progress saves automatically',
+  faq_h: 'Common questions', q1: 'Who must file?', a1: 'Everyone registered for income tax, even if your employer or bank already deducted tax, and even if you have no taxable income.',
+  q2: 'Is it really free?', a2: 'Yes. The calculation runs in your browser. Nothing is sent to us or anyone else.',
+  q3: 'Does this submit my return?', a3: 'No. You log in to RAMIS with your own TIN and PIN and press Submit yourself. This tool prepares every value for you.',
+  q4: 'What if I have business income?', a4: 'This version covers salary, bank interest, rent and dividends. For business, freelance or foreign income, IRD officers help free at their offices, or call 1944.',
+  demo_h: 'Example: IRD guide, Example 1', demo_emp: 'Employment income', demo_int: 'Interest income', demo_cred: 'APIT + bank tax', demo_ok: 'Matches the IRD guide to the rupee',
+  foot: 'Independent free tool. Not affiliated with the Inland Revenue Department.' },
+si: { brand: 'TaxSelf LK', nav_how: 'ක්‍රියා කරන ආකාරය', nav_faq: 'ප්‍රශ්න', nav_start: 'දැන් අරඹන්න',
+  hero_tag: 'ශ්‍රී ලංකා ආදායම් බදු', hero_h: 'ඔබේ ආදායම් බදු ප්‍රතිලාභය ඔබම ගොනු කරන්න. නොමිලේ.', hero_h1: 'ඔබේ ආදායම් බදු ප්‍රතිලාභය ඔබම ගොනු කරන්න.', hero_h2: 'නොමිලේ.', hero_p: 'ඔබේ ආදායම ගැන සරල ප්‍රශ්න වලට පිළිතුරු දෙන්න. අපි ඔබේ බද්ද ගණනය කරමු, ඔබ සෑම අගයක්ම පරීක්ෂා කරන්න, RAMIS සඳහා සූදානම් ගොනු කිරීමේ පැකේජයක් ලැබේ. බදු නියෝජිත ගාස්තු නැත.',
+  hero_cta: 'මගේ ප්‍රතිලාභය අරඹන්න', hero_lock: 'ඔබේ පිළිතුරු මෙම උපාංගයේ පමණක් රැඳේ. කිසිවක් උඩුගත නොකෙරේ.', hero_dead: 'අවසන් දිනය 2026 දෙසැම්බර් 14 දක්වා දීර්ඝ කර ඇත',
+  how_h: 'ක්‍රියා කරන ආකාරය', how1_h: 'පිළිතුරු දෙන්න', how1_p: 'ඔබේ සහතික වලින් වැටුප, බැංකු පොලිය සහ වෙනත් ආදායම් ඇතුළත් කරන්න.', how2_h: 'තහවුරු කරන්න', how2_p: 'සෑම කොටසක්ම පරීක්ෂා කර තහවුරු කරන්න. බද්ද ස්වාධීන ක්‍රම දෙකකින් ගණනය කෙරේ.', how3_h: 'ගොනු කරන්න', how3_p: 'සෑම අගයක්ම RAMIS වෙත පිටපත් කර, පරීක්ෂා කර, Submit ඔබම ඔබන්න.',
+  contents: 'පියවර', step_of: 'පියවර {b} න් {a}', s_not: 'ආරම්භ කර නැත', s_now: 'කරමින් පවතී', s_done: 'අවසන්', s_conf: 'තහවුරු කළා', all_opt: 'ඔබේ ප්‍රගතිය ස්වයංක්‍රීයව සුරැකේ',
+  faq_h: 'නිතර අසන ප්‍රශ්න', q1: 'ගොනු කළ යුත්තේ කවුද?', a1: 'ආදායම් බදු සඳහා ලියාපදිංචි සියලු දෙනා, සේවා යෝජකයා හෝ බැංකුව දැනටමත් බද්ද අඩු කළත්, බදු අය කළ හැකි ආදායමක් නැතත්.',
+  q2: 'ඇත්තටම නොමිලේද?', a2: 'ඔව්. ගණනය ඔබේ බ්‍රව්සරයේ සිදු වේ. කිසිවක් අපට හෝ වෙනත් කිසිවෙකුට යවන්නේ නැත.',
+  q3: 'මෙය මගේ ප්‍රතිලාභය ඉදිරිපත් කරයිද?', a3: 'නැත. ඔබේම TIN සහ PIN සමඟ RAMIS වෙත ඇතුළු වී Submit ඔබම ඔබන්න. මෙම මෙවලම ඔබට සෑම අගයක්ම සකස් කර දෙයි.',
+  q4: 'මට ව්‍යාපාරික ආදායමක් තිබේ නම්?', a4: 'මෙම අනුවාදය වැටුප, බැංකු පොලිය, කුලිය සහ ලාභාංශ සඳහා වේ. ව්‍යාපාරික, නිදහස් සේවා හෝ විදේශීය ආදායම සඳහා IRD නිලධාරීන් ඔවුන්ගේ කාර්යාල වල නොමිලේ උදව් කරයි, නැතහොත් 1944 අමතන්න.',
+  demo_h: 'උදාහරණය: IRD මාර්ගෝපදේශය, උදාහරණ 1', demo_emp: 'රැකියා ආදායම', demo_int: 'පොලී ආදායම', demo_cred: 'APIT + බැංකු බද්ද', demo_ok: 'IRD මාර්ගෝපදේශය සමඟ රුපියලටම ගැළපේ',
+  foot: 'ස්වාධීන නොමිලේ මෙවලමකි. දේශීය ආදායම් දෙපාර්තමේන්තුවට සම්බන්ධ නැත.' },
+ta: { brand: 'TaxSelf LK', nav_how: 'இது எப்படி செயல்படுகிறது', nav_faq: 'கேள்விகள்', nav_start: 'இப்போது தொடங்கு',
+  hero_tag: 'இலங்கை வருமான வரி', hero_h: 'உங்கள் வருமான வரி அறிக்கையை நீங்களே தாக்கல் செய்யுங்கள். இலவசம்.', hero_h1: 'உங்கள் வருமான வரி அறிக்கையை நீங்களே தாக்கல் செய்யுங்கள்.', hero_h2: 'இலவசம்.', hero_p: 'உங்கள் வருமானம் பற்றிய எளிய கேள்விகளுக்குப் பதிலளியுங்கள். நாங்கள் வரியைக் கணக்கிடுவோம், நீங்கள் ஒவ்வொரு தொகையையும் சரிபார்ப்பீர்கள், RAMIS க்கான தயாரான தொகுப்பைப் பெறுவீர்கள். வரி முகவர் கட்டணம் இல்லை.',
+  hero_cta: 'என் அறிக்கையைத் தொடங்கு', hero_lock: 'உங்கள் பதில்கள் இந்தச் சாதனத்தில் மட்டுமே இருக்கும். எதுவும் பதிவேற்றப்படாது.', hero_dead: 'இறுதித் திகதி 2026 டிசம்பர் 14 வரை நீடிக்கப்பட்டுள்ளது',
+  how_h: 'இது எப்படி செயல்படுகிறது', how1_h: 'பதிலளி', how1_p: 'உங்கள் சான்றிதழ்களிலிருந்து சம்பளம், வங்கி வட்டி மற்றும் பிற வருமானத்தை உள்ளிடுங்கள்.', how2_h: 'உறுதிப்படுத்து', how2_p: 'ஒவ்வொரு பகுதியையும் சரிபார்த்து உறுதிப்படுத்துங்கள். வரி இரண்டு தனித்த முறைகளில் கணக்கிடப்படுகிறது.', how3_h: 'தாக்கல் செய்', how3_p: 'ஒவ்வொரு மதிப்பையும் RAMIS இல் நகலெடுத்து, சரிபார்த்து, Submit ஐ நீங்களே அழுத்துங்கள்.',
+  contents: 'படிகள்', step_of: 'படி {a} / {b}', s_not: 'தொடங்கவில்லை', s_now: 'நடைபெறுகிறது', s_done: 'முடிந்தது', s_conf: 'உறுதிப்படுத்தப்பட்டது', all_opt: 'உங்கள் முன்னேற்றம் தானாகச் சேமிக்கப்படுகிறது',
+  faq_h: 'பொதுவான கேள்விகள்', q1: 'யார் தாக்கல் செய்ய வேண்டும்?', a1: 'வருமான வரிக்குப் பதிவுசெய்த அனைவரும், முதலாளி அல்லது வங்கி ஏற்கனவே வரியைக் கழித்திருந்தாலும், வரி விதிக்கத்தக்க வருமானம் இல்லாவிட்டாலும்.',
+  q2: 'உண்மையில் இலவசமா?', a2: 'ஆம். கணக்கீடு உங்கள் உலாவியில் நடைபெறுகிறது. எதுவும் எங்களுக்கோ வேறு யாருக்கோ அனுப்பப்படாது.',
+  q3: 'இது என் அறிக்கையைச் சமர்ப்பிக்குமா?', a3: 'இல்லை. உங்கள் சொந்த TIN மற்றும் PIN மூலம் RAMIS இல் உள்நுழைந்து Submit ஐ நீங்களே அழுத்துங்கள். இந்தக் கருவி ஒவ்வொரு மதிப்பையும் தயாரித்துத் தரும்.',
+  q4: 'எனக்கு வணிக வருமானம் இருந்தால்?', a4: 'இந்தப் பதிப்பு சம்பளம், வங்கி வட்டி, வாடகை மற்றும் பங்குலாபத்தை உள்ளடக்குகிறது. வணிக, சுயதொழில் அல்லது வெளிநாட்டு வருமானத்திற்கு IRD அதிகாரிகள் தங்கள் அலுவலகங்களில் இலவசமாக உதவுவார்கள், அல்லது 1944 ஐ அழையுங்கள்.',
+  demo_h: 'உதாரணம்: IRD வழிகாட்டி, உதாரணம் 1', demo_emp: 'வேலைவாய்ப்பு வருமானம்', demo_int: 'வட்டி வருமானம்', demo_cred: 'APIT + வங்கி வரி', demo_ok: 'IRD வழிகாட்டியுடன் ரூபாய் வரை பொருந்துகிறது',
+  foot: 'சுயாதீன இலவசக் கருவி. உள்நாட்டு இறைவரித் திணைக்களத்துடன் தொடர்புடையது அல்ல.' }
+};
+for (const l in I18N_SITE) Object.assign(I18N[l], I18N_SITE[l]);
+
+{
+const E = TaxEngine, KEY = 'lkTax2526.v2';
+const blank = () => ({ lang: 'en', visited: {}, step: 'start', inc: {}, routeChoice: 'simplified', payer: { resident: 'yes', senior: 'no' },
+  emp: [{ type: 'A' }], int: [{}], rent: [{}], div: [{}], solar: {}, paid: {}, assets: {}, confirm: {} });
+let S;
+try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || 'null') || {}); } catch (e) { S = blank(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const t = k => { const d = I18N[S.lang] || I18N.en; return d[k] ?? I18N.en[k] ?? k; };
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = id => document.getElementById(id);
+const get = p => p.split('.').reduce((o, k) => o == null ? undefined : o[k], S);
+const set = (p, v) => { const ks = p.split('.'); let o = S; ks.slice(0, -1).forEach((k, i) => { if (o[k] == null) o[k] = /^\d+$/.test(ks[i + 1]) ? [] : {}; o = o[k]; }); o[ks[ks.length - 1]] = v; };
+const R = c => 'Rs. ' + E.fmt(c);
+
+const UNSUP = ['business', 'foreign', 'terminal', 'capgain', 'other'];
+const SUP = ['salary', 'interest', 'rent', 'dividend', 'solar', 'paid'];
+const unsupported = () => UNSUP.some(k => S.inc[k]);
+const needStd = () => ['rent', 'dividend', 'solar', 'paid'].some(k => S.inc[k]);
+const route = () => needStd() ? 'standard' : (S.routeChoice === 'standard' ? 'standard' : 'simplified');
+const std = () => route() === 'standard';
+
+const ASSETS = [
+  { k: 'property', cage: '1001–1004', cols: ['desc', 'date:date', 'cost:m', 'value:m'] },
+  { k: 'vehicle', cage: '1005–1008', cols: ['desc', 'reg', 'date:date', 'value:m'] },
+  { k: 'bank', cage: '1009–1013', cols: ['bankname', 'acct', 'interest:m', 'balance:m'] },
+  { k: 'shares', cage: '1014–1018', cols: ['desc', 'count', 'date:date', 'cost:m'] },
+  { k: 'loan', cage: '1020–1024', cols: ['party', 'start:date', 'amount:m'] },
+  { k: 'jewel', cage: '1025–1028', cols: ['desc', 'date:date', 'cost:m', 'value:m'] },
+  { k: 'liab', cage: '1032–1037', cols: ['desc', 'start:date', 'orig:m', 'repaid:m', 'balance:m'] },
+  { k: 'acq', cage: '1038–1043', cols: ['desc', 'how', 'date:date', 'cost:m', 'value:m'] },
+  { k: 'disp', cage: '1044–1048', cols: ['desc', 'disdate:date', 'proceeds:m', 'cost:m'] }
+];
+const colName = c => c.split(':')[0], colType = c => c.split(':')[1] || 'text';
+
+function steps() {
+  const s = ['start', 'income', 'details'];
+  if (S.inc.salary) s.push('salary');
+  if (S.inc.interest) s.push('interest');
+  if (std() && S.inc.rent) s.push('rent');
+  if (std() && S.inc.dividend) s.push('div');
+  if (std() && (S.inc.solar || S.inc.paid)) s.push('reliefs');
+  s.push('assets', 'review', 'pack');
+  return s;
+}
+function calcState() {
+  return { route: route(), payer: S.payer, emp: S.inc.salary ? S.emp : [], int: S.inc.interest ? S.int : [],
+    rent: S.inc.rent ? S.rent : [], div: S.inc.dividend ? S.div : [], solarOn: !!S.inc.solar, solar: S.solar, paid: S.inc.paid ? S.paid : {} };
+}
+// ---- review sections and confirmation fingerprints
+function sections() {
+  const sec = [{ id: 'details', step: 'details' }];
+  if (S.inc.salary) sec.push({ id: 'salary', step: 'salary' });
+  if (S.inc.interest) sec.push({ id: 'interest', step: 'interest' });
+  if (std() && S.inc.rent) sec.push({ id: 'rent', step: 'rent' });
+  if (std() && S.inc.dividend) sec.push({ id: 'div', step: 'div' });
+  if (std() && (S.inc.solar || S.inc.paid)) sec.push({ id: 'reliefs', step: 'reliefs' });
+  if (std()) sec.push({ id: 'assets', step: 'assets' });
+  sec.push({ id: 'calc', step: 'review' });
+  return sec;
+}
+function fp(id) {
+  const d = { details: [S.payer, S.inc, route()], salary: S.emp, interest: S.int, rent: S.rent, div: S.div, reliefs: [S.solar, S.paid, S.inc.solar, S.inc.paid], assets: S.assets, calc: E.compute(calcState()).r170 + '/' + E.compute(calcState()).r180 }[id];
+  return JSON.stringify(d);
+}
+const isConf = id => S.confirm[id] === fp(id);
+const allConf = () => !unsupported() && sections().every(s => isConf(s.id));
+
+// ---- field builders
+function fld(p, labelKey, o = {}) {
+  const v = get(p) ?? '';
+  const type = o.type || 'text';
+  const m = type === 'm';
+  const bad = m && v !== '' && !/^\d*(\.\d{0,2})?$/.test(String(v).replace(/[,\s]/g, ''));
+  return `<label class="f"><span>${esc(t(labelKey))}${o.opt ? ` <small style="display:inline">(${esc(t('optional'))})</small>` : ''}</span>
+  <input id="${esc(p)}" data-p="${esc(p)}" type="${m ? 'text' : (type === 'date' ? 'date' : type)}" ${m ? 'inputmode="decimal" class="money' + (bad ? ' bad' : '') + '" placeholder="0.00"' : ''} value="${esc(v)}" autocomplete="off">
+  ${o.help ? `<small>${esc(t(o.help))}</small>` : ''}</label>`;
+}
+function yesno(p, labelKey) {
+  const v = get(p);
+  return `<div style="margin-bottom:20px"><span class="qt">${esc(t(labelKey))}</span><div class="seg">
+  ${['yes', 'no'].map(x => `<label><input type="radio" name="${esc(p)}" data-p="${esc(p)}" value="${x}" ${v === x ? 'checked' : ''}> ${esc(t(x))}</label>`).join('')}</div></div>`;
+}
+function rows(list, title, build) {
+  const arr = get(list) || [];
+  return arr.map((r, i) => `<div class="box"><div class="hd"><span>${esc(t(title))} ${i + 1}</span>
+    ${arr.length > 1 ? `<button class="link" data-act="del:${list}:${i}">${esc(t('remove'))}</button>` : ''}</div>${build(`${list}.${i}`, r, i)}</div>`).join('')
+    + `<button class="btn ghost sm" data-act="add:${list}">+ ${esc(t('add_row'))}</button>`;
+}
+const ARROW = '<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const nav = (back = true, nextOk = true, label = 'next') => `<div class="navrow">${back ? `<button class="link" data-act="back">← ${esc(t('back'))}</button>` : '<span></span>'}<span style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="hint">${esc(t('all_opt'))}</span><button class="btn" data-act="next" ${nextOk ? '' : 'disabled'}>${esc(t(label))} ${ARROW}</button></span></div>`;
+
+// ---- step views
+const V = {
+  start: () => `<h2>${esc(t('start_h'))}</h2><p class="lead">${esc(t('start_p'))}</p>
+    <div class="note">${esc(t('start_need'))}</div><p class="help">${esc(t('start_limit'))}</p>
+    ${nav(false, true, 'start_btn')}`,
+  income: () => {
+    const tick = (k, un) => `<label class="${un ? 'unsup' : ''}"><input type="checkbox" data-p="inc.${k}" ${S.inc[k] ? 'checked' : ''}><span>${esc(t('inc_' + k))}</span></label>`;
+    const ns = needStd(), r = route();
+    const card = (k, rec, dis) => `<label class="${dis ? 'dis' : ''}"><input type="radio" name="route" data-p="routeChoice" value="${k}" ${r === k ? 'checked' : ''} ${dis ? 'disabled' : ''} style="position:absolute;opacity:0">
+      ${rec ? `<span class="rec">${esc(t('route_rec'))}</span>` : ''}<b>${esc(t('route_' + k + '_h'))}</b><span class="help">${esc(t('route_' + k + '_p'))}</span></label>`;
+    return `<h2>${esc(t('income_q'))}</h2><p class="lead">${esc(t('income_tick'))}</p>
+      <div class="ticks">${SUP.map(k => tick(k)).join('')}${UNSUP.map(k => tick(k, 1)).join('')}</div>
+      <p class="help">${esc(t('inc_none'))}</p>
+      ${unsupported() ? `<div class="stop"><b>${esc(t('unsupported_h'))}</b><p style="margin:6px 0 0">${esc(t('unsupported_p'))}</p></div>` : `
+      <h3>${esc(t('route_choose'))}</h3><div class="route">${card('simplified', !ns, ns)}${card('standard', ns, false)}</div>
+      ${ns ? `<p class="help">${esc(t('route_locked'))}</p>` : ''}`}
+      ${nav(true, !unsupported())}`;
+  },
+  details: () => `<h2>${esc(t('det_h'))}</h2><div class="note">${esc(t('det_english'))}</div>
+    ${fld('payer.name', 'det_name')}<div class="grid2">${fld('payer.nic', 'det_nic')}${fld('payer.tin', 'det_tin', { help: 'det_tin_help' })}
+    ${fld('payer.phone', 'det_phone', { type: 'tel' })}${fld('payer.email', 'det_email', { type: 'email' })}</div>
+    ${yesno('payer.resident', 'det_resident')}${yesno('payer.senior', 'det_senior')}
+    ${S.payer.resident === 'no' ? `<div class="stop"><b>${esc(t('unsupported_h'))}</b><p style="margin:6px 0 0">${esc(t('unsupported_p'))}</p></div>` : ''}
+    ${nav(true, S.payer.resident !== 'no')}`,
+  salary: () => `<h2>${esc(t('sal_h'))}</h2><p class="lead">${esc(t('sal_p'))}</p>
+    ${rows('emp', 'st_salary', (p, r) => `<div style="margin-bottom:18px"><span class="qt" style="display:block;margin-bottom:6px">${esc(t('sal_type'))}</span>
+      <select class="in" data-p="${p}.type" id="${p}.type"><option value="A" ${r.type !== 'B' ? 'selected' : ''}>${esc(t('sal_primary'))}</option><option value="B" ${r.type === 'B' ? 'selected' : ''}>${esc(t('sal_secondary'))}</option></select></div>
+      ${fld(p + '.name', 'sal_employer')}${fld(p + '.tin', 'sal_emp_tin')}
+      <div class="grid2">${fld(p + '.rem', 'sal_rem', { type: 'm', help: 'sal_rem_help' })}${fld(p + '.apit', 'sal_apit', { type: 'm', help: 'sal_apit_help' })}</div>`)}
+    ${nav()}`,
+  interest: () => `<h2>${esc(t('int_h'))}</h2><p class="lead">${esc(t('int_p'))}</p><div class="note">${esc(t('int_fc'))}</div>
+    ${rows('int', 'int_bank', p => `${fld(p + '.bank', 'int_bank')}<div class="grid2">${fld(p + '.tin', 'int_bank_tin', { opt: 1 })}${fld(p + '.cert', 'int_cert', { opt: 1 })}
+      ${fld(p + '.amount', 'int_amount', { type: 'm' })}${fld(p + '.ait', 'int_ait', { type: 'm', help: 'int_ait_help' })}</div>`)}
+    ${nav()}`,
+  rent: () => `<h2>${esc(t('rent_h'))}</h2><p class="lead">${esc(t('rent_p'))}</p><div class="note">${esc(t('rent_relief'))}</div>
+    ${rows('rent', 'rent_h', p => `${fld(p + '.prop', 'rent_prop')}${fld(p + '.tenant', 'rent_tenant', { opt: 1 })}
+      <div class="grid2">${fld(p + '.amount', 'rent_amount', { type: 'm' })}${fld(p + '.wht', 'rent_wht', { type: 'm', help: 'rent_wht_help' })}</div>`)}
+    ${nav()}`,
+  div: () => `<h2>${esc(t('div_h'))}</h2><p class="lead">${esc(t('div_p'))}</p>
+    ${rows('div', 'div_co', p => `${fld(p + '.co', 'div_co')}<div class="grid2">${fld(p + '.amount', 'div_amount', { type: 'm' })}${fld(p + '.wht', 'div_wht', { type: 'm' })}</div>`)}
+    ${nav()}`,
+  reliefs: () => `<h2>${esc(t('rel_h'))}</h2>
+    ${S.inc.solar ? `<h3>${esc(t('solar_h'))}</h3>${fld('solar.exp', 'solar_exp', { type: 'm', help: 'solar_help' })}` : ''}
+    ${S.inc.paid ? `<h3>${esc(t('paid_h'))}</h3><p class="help" style="margin-bottom:12px">${esc(t('paid_p'))}</p>
+      <div class="grid2">${['q1', 'q2', 'q3', 'q4', 'final'].map(k => fld('paid.' + k, 'paid_' + k, { type: 'm' })).join('')}</div>` : ''}
+    ${nav()}`,
+  assets: () => `<h2>${esc(t('as_h'))}</h2><p class="lead">${esc(t('as_p'))}</p>${std() ? '' : `<div class="note">${esc(t('as_simpl'))}</div>`}
+    ${ASSETS.map(a => `<h3>${esc(t('as_' + a.k))} <small class="help" style="display:inline">· cage ${a.cage}</small></h3>
+      ${assetRows(a)}`).join('')}
+    <h3>${esc(t('as_cash'))} <small class="help" style="display:inline">· cage 1019</small></h3>${fld('assets.cash', 'as_cash', { type: 'm' })}
+    ${nav()}`,
+  review: () => reviewView(),
+  pack: () => packView()
+};
+function assetRows(a) {
+  const list = 'assets.' + a.k, arr = get(list) || [];
+  return arr.map((r, i) => `<div class="box"><div class="hd"><span>${i + 1}</span><button class="link" data-act="del0:${list}:${i}">${esc(t('remove'))}</button></div>
+    <div class="grid2">${a.cols.map(c => fld(`${list}.${i}.${colName(c)}`, 'col_' + colName(c), { type: colType(c) === 'm' ? 'm' : colType(c) })).join('')}</div></div>`).join('')
+    + `<button class="btn ghost sm" data-act="add:${list}">+ ${esc(t('add_row'))}</button>`;
+}
+
+// ---- review
+function kv(pairs) { return `<dl class="kv">${pairs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`; }
+const money = v => R(E.toCents(v));
+function reviewView() {
+  const c = E.compute(calcState());
+  const body = {
+    details: () => kv([[t('det_name'), S.payer.name || '—'], [t('det_nic'), S.payer.nic || '—'], [t('det_tin'), S.payer.tin || '—'], [t('det_phone'), S.payer.phone || '—'],
+      [t('det_email'), S.payer.email || '—'], [t('det_resident'), t(S.payer.resident || 'yes')], [t('det_senior'), t(S.payer.senior || 'no')],
+      [t('route_choose'), t('route_' + route() + '_h')]]),
+    salary: () => c.rows.emp.map((r, i) => `<p style="margin:${i ? 12 : 0}px 0 4px;font-weight:700">${i + 1}. ${esc(r.name || '—')} · ${esc(t(r.type === 'B' ? 'sal_secondary' : 'sal_primary'))}</p>`
+      + kv([[t('sal_emp_tin'), r.tin || '—'], [t('sal_rem'), money(r.rem)], [t('sal_apit'), money(r.apit)]])).join('') || '—',
+    interest: () => c.rows.intr.map((r, i) => `<p style="margin:${i ? 12 : 0}px 0 4px;font-weight:700">${i + 1}. ${esc(r.bank || '—')}</p>`
+      + kv([[t('int_amount'), money(r.amount)], [t('int_ait'), money(r.ait)]])).join('') || '—',
+    rent: () => c.rows.rent.map((r, i) => `<p style="margin:${i ? 12 : 0}px 0 4px;font-weight:700">${i + 1}. ${esc(r.prop || '—')}</p>`
+      + kv([[t('rent_amount'), money(r.amount)], [t('rent_wht'), money(r.wht)]])).join('') + kv([[t('rent_relief'), R(c.r60)]]),
+    div: () => c.rows.div.map((r, i) => `<p style="margin:${i ? 12 : 0}px 0 4px;font-weight:700">${i + 1}. ${esc(r.co || '—')}</p>`
+      + kv([[t('div_amount'), money(r.amount)], [t('div_wht'), money(r.wht)]])).join('') || '—',
+    reliefs: () => kv([...(S.inc.solar ? [[t('solar_h'), R(c.r70)]] : []), ...(S.inc.paid ? [[t('paid_h'), R(c.s9_911)]] : [])]),
+    assets: () => kv(ASSETS.map(a => [t('as_' + a.k), String((get('assets.' + a.k) || []).length)]).concat([[t('as_cash'), money(S.assets.cash)]])),
+    calc: () => kv([[t('sum_assess') + ' [50]', R(c.r50)], [t('sum_relief') + ' [90]', R(c.r90)], [t('sum_taxable') + ' [120]', R(c.r120)],
+      [t('sum_tax') + ' [170]', R(c.r170)], [t('sum_credits') + ' [180]', R(c.r180)],
+      [c.r190 ? t('sum_pay') + ' [190]' : c.r200 ? t('sum_refund') + ' [200]' : t('sum_nil'), R(c.r190 || c.r200)]])
+      + `<p class="checkline ${c.checkOk ? 'done' : 'warn'}">${esc(t(c.checkOk ? 'check_ok' : 'check_bad'))}</p>`
+  };
+  const titles = { details: 'st_details', salary: 'st_salary', interest: 'st_interest', rent: 'st_rent', div: 'st_div', reliefs: 'st_reliefs', assets: 'st_assets', calc: 'sum_h' };
+  return `<h2>${esc(t('rev_h'))}</h2><p class="lead">${esc(t('rev_p'))}</p>${warnings(c)}
+    ${sections().map(s => `<div class="box"><div class="hd"><span>${esc(t(titles[s.id]))}</span>${s.id !== 'calc' ? `<button class="link" data-act="go:${s.step}">${esc(t('rev_edit'))}</button>` : ''}</div>
+      ${body[s.id]()}<label class="conf"><input type="checkbox" data-conf="${s.id}" ${isConf(s.id) ? 'checked' : ''}> <span class="${isConf(s.id) ? 'done' : ''}">${esc(t('rev_confirm'))}</span></label></div>`).join('')}
+    ${allConf() ? '' : `<p class="help">${esc(t('rev_all'))}</p>`}${nav(true, allConf())}`;
+}
+function warnings(c) {
+  return c.warnings.map(([k, i]) => `<p class="warn">⚠ ${esc(t(k).replace('%', i ?? ''))}</p>`).join('');
+}
+
+// ---- master document (English labels match IRD forms)
+function master() {
+  const c = E.compute(calcState()), F = E.fmt, out = [];
+  const sec = (title, rows) => { if (rows.length) out.push({ title, rows }); };
+  sec('Taxpayer details', [['', 'Full name', S.payer.name || ''], ['', 'NIC / Passport number', S.payer.nic || ''], ['', 'TIN', S.payer.tin || ''],
+    ['', 'Residency', S.payer.resident === 'no' ? 'Non-resident' : 'Resident'], ['', 'Senior citizen', S.payer.senior === 'yes' ? 'Yes' : 'No'],
+    ['', 'Return type', std() ? 'Standard return' : 'Simplified return'], ['', 'Telephone / Mobile', S.payer.phone || ''], ['', 'E-mail', S.payer.email || '']]);
+  const empRows = c.rows.emp.flatMap((r, i) => [['101', `Employment ${i + 1}: Type`, r.type === 'B' ? 'B - Secondary' : 'A - Primary'], ['102', `Employment ${i + 1}: Employer name`, r.name || ''],
+    ['103', `Employment ${i + 1}: TIN of the employer`, r.tin || ''], ['104', `Employment ${i + 1}: Remuneration`, F(E.toCents(r.rem))], ['', `Employment ${i + 1}: APIT deducted (T-10)`, F(E.toCents(r.apit))]]);
+  const intRows = c.rows.intr.flatMap((r, i) => [['701', `Interest ${i + 1}: Source/Type`, 'Interest - ' + (r.bank || '')], ['702', `Interest ${i + 1}: TIN of withholding agent`, r.tin || ''],
+    ['703', `Interest ${i + 1}: AIT/WHT certificate no.`, r.cert || ''], ['704', `Interest ${i + 1}: Amount received (gross)`, F(E.toCents(r.amount))], ['706', `Interest ${i + 1}: AIT/WHT deducted`, F(E.toCents(r.ait))]]);
+  if (!std()) {
+    sec('Simplified return: employment income', empRows);
+    sec('Simplified return: interest income', intRows);
+  } else {
+    sec('Schedule 1: Employment income', [...empRows, ['105', 'Total remuneration', F(c.s1_105)], ['111', 'Total employment income (105+110)', F(c.s1_111)]]);
+    sec('Schedule 3: Investment income', [
+      ...c.rows.intr.map((r, i) => ['302/303', `Interest ${i + 1}: ${r.bank || ''}`, F(E.toCents(r.amount))]),
+      ...c.rows.rent.map((r, i) => ['302/303', `Rent ${i + 1}: ${r.prop || ''}`, F(E.toCents(r.amount))]),
+      ['304', 'Total investment income', F(c.s3_304)], ['315', 'Total investment income (304+309+314)', F(c.s3_315)], ['316', 'Relief for rent income (25%)', F(c.s3_316)]]);
+    if (S.inc.solar) sec('Schedule 5C: Solar panels', [['511', 'Expenditure on solar panel', F(E.toCents(S.solar.exp))], ['512', 'Claimable amount', F(c.s5_512)], ['513', 'Carried forward balance', F(c.s5_513)]]);
+    if (c.rows.div.length) sec('Dividends (15% final WHT; not taxed again. Declare where RAMIS asks, Schedule 6)', c.rows.div.flatMap((r, i) => [['', `Dividend ${i + 1}: Company`, r.co || ''], ['', `Dividend ${i + 1}: Gross dividend`, F(E.toCents(r.amount))], ['', `Dividend ${i + 1}: WHT deducted`, F(E.toCents(r.wht))]]));
+    sec('Schedule 7A: AIT/WHT deducted', [...intRows, ...c.rows.rent.flatMap((r, i) => E.toCents(r.wht) ? [['701', `Rent ${i + 1}: Source/Type`, 'I-Rent - ' + (r.prop || '')], ['702', `Rent ${i + 1}: TIN of withholding agent`, r.tenant || ''], ['704', `Rent ${i + 1}: Amount received`, F(E.toCents(r.amount))], ['706', `Rent ${i + 1}: WHT deducted`, F(E.toCents(r.wht))]] : []),
+      ['707', 'Total AIT/WHT deducted', F(c.s7_707)], ['709', 'Total AIT/WHT (707+708)', F(c.s7_707)], ['710', 'AIT/WHT claimed for Y/A 2025/2026', F(c.s7_710)]]);
+    sec('Schedule 8: Tax calculation', [['801', 'Taxable income (cage 120)', F(c.r120)], ...c.bands.map(b => ['809.A', `${F(b.amount)} at ${b.rate}%`, F(b.tax)]), ['809.A', 'Tax at progressive rates', F(c.s8_809A)], ['810', 'Tax on total taxable income', F(c.s8_810)]]);
+    const p = S.inc.paid ? S.paid : {};
+    sec('Schedule 9: Tax credits', [['903', 'APIT - primary employment', F(c.s9_903)], ['904', 'APIT - other than primary employment', F(c.s9_904)], ['908', 'Advance income tax credit (from 710)', F(c.s9_908)],
+      ...(S.inc.paid ? [['927', '1st instalment', F(E.toCents(p.q1))], ['928', '2nd instalment', F(E.toCents(p.q2))], ['929', '3rd instalment', F(E.toCents(p.q3))], ['930', '4th instalment', F(E.toCents(p.q4))], ['931', 'Final payment', F(E.toCents(p.final))], ['932', 'Total self-assessment payments', F(c.s9b_932)], ['934', 'Total (932+933)', F(c.s9b_934)]] : []),
+      ['911', 'Instalment payments (from 934)', F(c.s9_911)], ['912', 'Total tax credits', F(c.s9_912)]]);
+  }
+  sec(std() ? 'Return of Income: Statement of tax calculation' : 'Calculated by RAMIS: check these match', [
+    ['10', 'Employment income', F(c.r10)], ['30', 'Investment income', F(c.r30)], ['50', 'Assessable income', F(c.r50)],
+    ...(std() ? [['60', 'Relief for rent income', F(c.r60)], ['70', 'Relief on solar panel', F(c.r70)]] : []), ['80', 'Personal relief', F(c.r80)], ['90', 'Total reliefs', F(c.r90)],
+    ['110', 'Total deductions', F(c.r110)], ['120', 'Taxable income', F(c.r120)], ['150', 'Tax on balance taxable income', F(c.r150)], ['170', 'Total tax payable', F(c.r170)],
+    ['180', 'Less: tax credits', F(c.r180)], ['190', 'Balance tax payable', F(c.r190)], ['200', 'Refund claimed', F(c.r200)]]);
+  if (std()) {
+    const aRows = [];
+    ASSETS.forEach(a => (get('assets.' + a.k) || []).forEach((r, i) => aRows.push([a.cage.split('–')[0], `${t2en(a.k)} ${i + 1}`, a.cols.map(cn => { const n = colName(cn), v = r[n]; return v ? (colType(cn) === 'm' ? E.fmt(E.toCents(v)) : v) : ''; }).filter(Boolean).join(' | ')])));
+    aRows.push(['1019', 'Cash in hand', F(E.toCents(S.assets.cash))]);
+    sec('Statement of Assets and Liabilities as at 31.03.2026', aRows);
+  }
+  sec('Declaration', [['', 'Prepared by an approved accountant or other person for payment?', 'NO (self-prepared)'], ['', 'Full name of the declarant', S.payer.name || ''], ['', 'NIC number', S.payer.nic || '']]);
+  return { c, out };
+}
+const EN_ASSET = { property: 'Immovable property', vehicle: 'Motor vehicle', bank: 'Bank balance', shares: 'Shares/securities', loan: 'Loan given', jewel: 'Gold/gems/jewellery', liab: 'Liability', acq: 'Acquired/gift received', disp: 'Disposal' };
+const t2en = k => EN_ASSET[k];
+
+function packView() {
+  if (!allConf()) return `<h2>${esc(t('pack_h'))}</h2><div class="stop"><b>${esc(t('pack_locked'))}</b></div><div class="btns"><button class="btn" data-act="go:review">${esc(t('st_review'))}</button></div>`;
+  const { c, out } = master();
+  window.__copy = [];
+  const cp = v => { window.__copy.push(v); return `<button class="btn ghost sm" data-copy="${window.__copy.length - 1}" aria-label="${esc(t('copy'))}">${esc(t('copy'))}</button>`; };
+  const docs = ['docs_t10', ...(S.inc.interest ? ['docs_wht'] : []), ...(std() && S.inc.rent ? ['docs_rent'] : []), ...(std() && S.inc.solar ? ['docs_solar'] : []), ...(std() && S.inc.paid ? ['docs_paid'] : [])].filter(k => k !== 'docs_t10' || S.inc.salary);
+  return `<h2>${esc(t('pack_h'))}</h2><p class="lead">${esc(t('pack_p'))}</p>${warnings(c)}
+    <div class="btns" style="margin:0 0 22px"><button class="btn" data-act="pdf" id="b_pdf">${esc(t('dl_pdf'))}</button><button class="btn ghost" data-act="json" id="b_json">${esc(t('dl_json'))}</button><button class="btn ghost" data-act="copyall">${esc(t('copy_all'))}</button></div>
+    <p class="help" id="dlnote" hidden>${esc(t('dl_unavail'))}</p>
+    ${out.map(s => `<div class="sec"><h3>${esc(s.title)}</h3><table class="stack"><thead><tr><th>Cage</th><th>Field</th><th>Value</th><th></th></tr></thead><tbody>
+      ${s.rows.map(([cg, l, v]) => `<tr><td class="c">${esc(cg)}</td><td>${esc(l)}</td><td class="n">${esc(v)}</td><td>${v !== '' ? cp(v) : ''}</td></tr>`).join('')}</tbody></table></div>`).join('')}
+    <h3>${esc(t('docs_h'))}</h3><ul>${docs.map(k => `<li>${esc(t(k))}</li>`).join('')}</ul>
+    <h3>${esc(t('file_h'))}</h3><ol class="how2">${['f1', 'f2', 'f3', 'f4', 'f5', 'f6'].map(k => `<li>${esc(t(k))}</li>`).join('')}</ol>
+    <p class="help">${esc(t('disclaimer'))}</p>
+    ${nav(true, false).replace(/<button class="btn" data-act="next"[^>]*>.*?<\/button>/, '')}`;
+}
+function asText() {
+  const { out } = master();
+  return 'Income tax return Y/A 2025/2026 - filing pack\n\n' + out.map(s => s.title + '\n' + s.rows.map(([cg, l, v]) => `${cg ? 'Cage ' + cg + ' - ' : ''}${l}: ${v}`).join('\n')).join('\n\n');
+}
+function asJSON() {
+  const { c } = master(); const F = E.fmt;
+  const cages = {}; ['r10', 'r30', 'r50', 'r60', 'r70', 'r80', 'r90', 'r100', 'r110', 'r120', 'r150', 'r170', 'r180', 'r190', 'r200', 's1_105', 's1_111', 's3_304', 's3_315', 's3_316', 's5_512', 's5_513', 's7_707', 's7_710', 's8_809A', 's8_810', 's9_903', 's9_904', 's9_908', 's9_911', 's9_912', 's9b_932', 's9b_934']
+    .forEach(k => cages[k] = (c[k] / 100).toFixed(2));
+  return JSON.stringify({ schema: 'lk-iit-2526/1', generated: new Date().toISOString(), route: route(), payer: { name: S.payer.name || '', nic: S.payer.nic || '', tin: S.payer.tin || '', resident: S.payer.resident !== 'no', senior: S.payer.senior === 'yes', phone: S.payer.phone || '', email: S.payer.email || '' },
+    incomeSources: Object.keys(S.inc).filter(k => S.inc[k]),
+    employment: c.rows.emp.map(r => ({ type: r.type === 'B' ? 'B' : 'A', employer: r.name || '', tin: r.tin || '', remuneration: (E.toCents(r.rem) / 100).toFixed(2), apit: (E.toCents(r.apit) / 100).toFixed(2) })),
+    interest: c.rows.intr.map(r => ({ bank: r.bank || '', tin: r.tin || '', certificate: r.cert || '', gross: (E.toCents(r.amount) / 100).toFixed(2), ait: (E.toCents(r.ait) / 100).toFixed(2) })),
+    rent: c.rows.rent.map(r => ({ property: r.prop || '', tenant: r.tenant || '', amount: (E.toCents(r.amount) / 100).toFixed(2), wht: (E.toCents(r.wht) / 100).toFixed(2) })),
+    dividends: c.rows.div.map(r => ({ company: r.co || '', gross: (E.toCents(r.amount) / 100).toFixed(2), wht: (E.toCents(r.wht) / 100).toFixed(2) })),
+    solar: S.inc.solar ? (E.toCents(S.solar.exp) / 100).toFixed(2) : null, instalments: S.inc.paid ? S.paid : null,
+    assets: std() ? S.assets : null, cages, checkedTwoWays: c.checkOk }, null, 2);
+}
+
+// ---- summary ladder
+function renderAside() {
+  const c = E.compute(calcState());
+  const rung = (cg, k, v) => `<div class="rung"><span class="cage">${cg}</span><span>${esc(t(k))}</span><span class="amt">${E.fmt(v)}</span></div>`;
+  const res = c.r190 ? ['sum_pay', c.r190] : c.r200 ? ['sum_refund', c.r200] : ['sum_nil', 0];
+  const maxB = Math.max(1, ...c.bands.map(b => b.tax));
+  $('aside').innerHTML = `<h2>${esc(t('sum_h'))}</h2><p class="sub2">Y/A 2025/2026 · ${esc(t(std() ? 'route_standard_h' : 'route_simplified_h'))}</p>
+    ${rung(50, 'sum_assess', c.r50)}${rung(90, 'sum_relief', c.r90)}${rung(120, 'sum_taxable', c.r120)}${rung(170, 'sum_tax', c.r170)}${rung(180, 'sum_credits', c.r180)}
+    <div class="result"><div class="k">${esc(t(res[0]))}${res[1] ? ` · cage ${c.r190 ? 190 : 200}` : ''}</div><div class="v">Rs. ${E.fmt(res[1])}</div></div>
+    ${c.bands.length ? `<div class="bands"><b>${esc(t('sum_bands'))}</b>${c.bands.map(b => `<div class="bar2"><span>${b.rate}%</span><i style="width:${Math.max(2, b.tax / maxB * 100)}%"></i><span class="amt">${E.fmt(b.tax)}</span></div>`).join('')}</div>` : ''}
+    <p class="checkline ${c.checkOk ? 'done' : 'warn'}">${c.checkOk ? '✓' : '⚠'} ${esc(t(c.checkOk ? 'check_ok' : 'check_bad'))}</p>
+    <p class="priv"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="3" y="7" width="10" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>${esc(t('private_note'))}</p>`;
+}
+const STEP_SEC = { details: 'details', salary: 'salary', interest: 'interest', rent: 'rent', div: 'div', reliefs: 'reliefs', assets: 'assets', review: 'calc' };
+function render(focusId) {
+  document.documentElement.lang = S.lang; document.body.className = S.lang;
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll('.seg3 button').forEach(b => b.setAttribute('aria-pressed', b.dataset.act === 'lang:' + S.lang));
+  window.__LOGO = window.__LOGO || '<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="10" fill="#ff7a1a"/><path d="M9 8h12M9 13h8M9 18h5" stroke="#2a1300" stroke-width="2.4" stroke-linecap="round"/><circle cx="20.5" cy="20" r="4.5" fill="#4b0d1e"/><path d="M18.6 20l1.4 1.4 2.4-2.6" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const st = steps(); if (!st.includes(S.step)) S.step = 'income';
+  S.visited = S.visited || {}; S.visited[S.step] = true;
+  const idx = st.indexOf(S.step);
+  const locked = i => (unsupported() && i > 1) || (st[i] === 'pack' && !allConf());
+  const secIds = sections().map(x => x.id);
+  $('nav').innerHTML = st.map((s, i) => {
+    const sec = STEP_SEC[s], conf = sec && secIds.includes(sec) && isConf(sec);
+    const status = s === S.step ? 's_now' : conf ? 's_conf' : S.visited[s] ? 's_done' : 's_not';
+    const ok = s !== S.step && (conf || (S.visited[s] && !sec));
+    return `<li><button data-act="go:${s}" class="${ok ? 'ok' : ''}" ${s === S.step ? 'aria-current="step"' : ''} ${locked(i) ? 'disabled' : ''}><span class="num">${ok ? '✓' : i + 1}</span><span><b>${esc(t('st_' + s))}</b><small>${esc(t(status))}</small></span></button></li>`;
+  }).join('');
+  let html = V[S.step](), foot = '';
+  const k = html.lastIndexOf('<div class="navrow">');
+  if (k >= 0) { foot = html.slice(k); html = html.slice(0, k); }
+  const m = html.match(/^\s*<h2>[\s\S]*?<\/h2>(\s*<p class="lead">[\s\S]*?<\/p>)?/);
+  const head = m ? m[0] : '', body = m ? html.slice(m[0].length) : html;
+  $('pct').textContent = Math.round(idx / (st.length - 1) * 100) + '%'; $('progbar').style.width = Math.round(idx / (st.length - 1) * 100) + '%';
+  $('main').innerHTML = `<div class="chd"><div class="agent"><span class="av">${window.__LOGO}</span><div class="bub"><p class="eye">${esc(t('step_of').replace('{a}', idx + 1).replace('{b}', st.length))}</p>${head}</div></div></div><div class="cbd">${body}</div>${foot ? `<div class="cft">${foot.replace('class="navrow"', 'style="display:contents"')}</div>` : ''}`;
+  $('foot').innerHTML = `<button class="link" data-act="clear" id="b_clear">${esc(t('clear'))}</button> · ${esc(t('saved_local'))}`;
+  renderAside();
+  if (S.step === 'pack') initDl();
+  const nv = $('nav'), cur = nv.querySelector('[aria-current]'); if (cur && nv.scrollWidth > nv.clientWidth) nv.scrollLeft = cur.parentElement.offsetLeft - nv.offsetLeft - 16;
+  if (focusId) { const el = document.getElementById(focusId); if (el) el.focus(); }
+}
+function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 1600); }
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); toast(t('copied')); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(t('copied')); } catch (e2) {} ta.remove(); }
+}
+// ---- downloads
+let DL = null, dlTried = false;
+function initDl() {
+  if (!dlTried && window.claude && claude.use) { dlTried = true; claude.use('downloads').then(d => { DL = d; showDl(); }).catch(() => { DL = null; showDl(); }); }
+  else showDl();
+}
+const inClaude = () => !!(window.claude && claude.use);
+function showDl() {
+  const ok = !!DL || !inClaude(), n = $('dlnote');
+  ['b_pdf', 'b_json'].forEach(id => { const b = $(id); if (b) b.hidden = !ok; });
+  if (n) n.hidden = ok;
+}
+async function saveFile(name, data) {
+  if (DL) { try { await DL.save({ filename: name, data }); } catch (e) { if (e && e.code !== 'declined') toast(t('dl_unavail')); } return; }
+  if (inClaude()) { toast(t('dl_unavail')); return; }
+  const blob = data instanceof Blob ? data : new Blob([data], { type: name.endsWith('.json') ? 'application/json' : 'application/octet-stream' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+async function makePdf() {
+  try {
+    if (!window.jspdf) { await loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'); await loadScript('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js'); }
+  } catch (e) { toast('PDF library did not load. Use Copy instead.'); return; }
+  const { out, c } = master();
+  const asc = s => String(s).replace(/[^\x20-\x7E]/g, '?');
+  const doc = new jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.text('Income Tax Return Y/A 2025/2026 - Filing pack', 40, 50);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+  doc.text(asc(`${std() ? 'Standard' : 'Simplified'} return. Generated ${new Date().toLocaleString('en-GB')}. Tax checked two ways: ${c.checkOk ? 'match' : 'MISMATCH - do not file'}.`), 40, 66);
+  doc.text('Enter these values on RAMIS. Check the confirmation page, then press Submit yourself. File by 14 December 2026.', 40, 78);
+  let y = 92;
+  out.forEach(s => {
+    doc.autoTable({ startY: y, head: [[{ content: asc(s.title), colSpan: 3 }], ['Cage', 'Field', 'Value']], body: s.rows.map(r => r.map(asc)),
+      styles: { fontSize: 9, cellPadding: 4 }, headStyles: { fillColor: [17, 17, 17] }, columnStyles: { 0: { cellWidth: 50 }, 2: { halign: 'right', cellWidth: 150 } }, margin: { left: 40, right: 40 } });
+    y = doc.lastAutoTable.finalY + 14;
+  });
+  doc.setFontSize(8); doc.text('Prepared with a free self-help tool. The taxpayer is responsible for the return submitted.', 40, Math.min(y + 6, 820));
+  await saveFile(`tax-return-2025-26-${(S.payer.tin || 'pack').replace(/\W/g, '')}.pdf`, doc.output('blob'));
+}
+
+// ---- events
+document.addEventListener('click', e => {
+  const cb = e.target.closest('[data-copy]'); if (cb) { copy(window.__copy[+cb.dataset.copy]); return; }
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const [a, x, y] = b.dataset.act.split(':'), st = steps(), i = st.indexOf(S.step);
+  if (a === 'lang') S.lang = x;
+  else if (a === 'next') S.step = st[Math.min(i + 1, st.length - 1)];
+  else if (a === 'back') S.step = st[Math.max(i - 1, 0)];
+  else if (a === 'go') S.step = x;
+  else if (a === 'add') { const arr = get(x) || []; arr.push(x === 'emp' ? { type: arr.length ? 'B' : 'A' } : {}); set(x, arr); }
+  else if (a === 'del' || a === 'del0') { const arr = get(x); arr.splice(+y, 1); if (a === 'del' && !arr.length) arr.push({}); }
+  else if (a === 'pdf') { makePdf(); return; }
+  else if (a === 'json') { saveFile('tax-return-2025-26.json', asJSON()); return; }
+  else if (a === 'copyall') { copy(asText()); return; }
+  else if (a === 'clear') { if (b.dataset.sure) { const l = S.lang; S = blank(); S.lang = l; } else { b.dataset.sure = 1; b.textContent = t('clear_sure'); return; } }
+  save(); render();
+  if (['next', 'back', 'go'].includes(a)) { const r = $('app').getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight * .6) $('app').scrollIntoView({ block: 'start' }); }
+});
+document.addEventListener('input', e => {
+  const el = e.target; if (!el.dataset.p || el.type === 'checkbox' || el.type === 'radio' || el.tagName === 'SELECT') return;
+  set(el.dataset.p, el.value); save();
+  if (el.classList.contains('money')) el.classList.toggle('bad', el.value !== '' && !/^\d*(\.\d{0,2})?$/.test(el.value.replace(/[,\s]/g, '')));
+  renderAside();
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  
+  if (el.dataset.conf) { S.confirm[el.dataset.conf] = el.checked ? fp(el.dataset.conf) : null; save(); render(); return; }
+  if (!el.dataset.p) return;
+  set(el.dataset.p, el.type === 'checkbox' ? el.checked : el.value); save(); render(el.id || null);
+});
+render();
+}
+</script>
+</body>
+</html>

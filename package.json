@@ -1,0 +1,10 @@
+{
+  "name": "taxself-lk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free self-help tool to prepare a Sri Lanka individual income tax return (Y/A 2025/2026).",
+  "scripts": {
+    "build": "node src/build.js",
+    "test": "node src/test.js"
+  }
+}
