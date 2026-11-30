@@ -52,9 +52,9 @@ const TaxEngine = (() => {
     const standard = s.route === 'standard';
     const emp = (s.emp || []).filter(r => toCents(r.rem) || toCents(r.apit) || r.name);
     const primary = emp.filter(r => r.type !== 'B'), secondary = emp.filter(r => r.type === 'B');
-    const intr = (s.int || []).filter(r => toCents(r.amount) || toCents(r.ait) || r.bank);
-    const rent = standard ? (s.rent || []).filter(r => toCents(r.amount) || r.prop) : [];
-    const div = standard ? (s.div || []).filter(r => toCents(r.amount) || r.co) : [];
+    const intr = (s.int || []).filter(r => toCents(r.amount) || toCents(r.ait));
+    const rent = standard ? (s.rent || []).filter(r => toCents(r.amount) || toCents(r.wht)) : [];
+    const div = standard ? (s.div || []).filter(r => toCents(r.amount) || toCents(r.wht)) : [];
 
     const c = {};
     // Schedule 1

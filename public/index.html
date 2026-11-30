@@ -297,9 +297,9 @@ const TaxEngine = (() => {
     const standard = s.route === 'standard';
     const emp = (s.emp || []).filter(r => toCents(r.rem) || toCents(r.apit) || r.name);
     const primary = emp.filter(r => r.type !== 'B'), secondary = emp.filter(r => r.type === 'B');
-    const intr = (s.int || []).filter(r => toCents(r.amount) || toCents(r.ait) || r.bank);
-    const rent = standard ? (s.rent || []).filter(r => toCents(r.amount) || r.prop) : [];
-    const div = standard ? (s.div || []).filter(r => toCents(r.amount) || r.co) : [];
+    const intr = (s.int || []).filter(r => toCents(r.amount) || toCents(r.ait));
+    const rent = standard ? (s.rent || []).filter(r => toCents(r.amount) || toCents(r.wht)) : [];
+    const div = standard ? (s.div || []).filter(r => toCents(r.amount) || toCents(r.wht)) : [];
 
     const c = {};
     // Schedule 1
@@ -380,6 +380,7 @@ const TaxEngine = (() => {
 
 const I18N = {
 en: {
+  w_sal_zero: 'You ticked salary but entered no salary. Add it from your T-10, or untick salary.', w_int_zero: 'You ticked bank interest but entered no interest. Add the gross interest from your bank certificate, or untick interest if you had none.', w_rent_zero: 'You ticked rent but entered no rent. Add it, or untick rent.', w_tin_len: '%: a TIN has 9 digits. Check this number against the certificate.',
   app_title: 'Income tax return helper', app_sub: 'Year of Assessment 2025/2026 · individuals',
   deadline: 'File on RAMIS by 14 December 2026', private_note: 'Your answers stay in this browser. Nothing is sent anywhere.',
   st_start: 'Start', st_income: 'Your income', st_details: 'Your details', st_salary: 'Salary', st_interest: 'Bank interest',
@@ -447,6 +448,7 @@ en: {
   disclaimer: 'Prepared with a free self-help tool. You are responsible for the return you submit. Check unusual cases with IRD.'
 },
 si: {
+  w_sal_zero: 'ඔබ වැටුප සලකුණු කළ නමුත් වැටුපක් ඇතුළත් කළේ නැත. T-10 එකෙන් එය එක් කරන්න, නැතහොත් වැටුප සලකුණ ඉවත් කරන්න.', w_int_zero: 'ඔබ බැංකු පොලිය සලකුණු කළ නමුත් පොලියක් ඇතුළත් කළේ නැත. බැංකු සහතිකයෙන් මුළු පොලිය එක් කරන්න, නැතහොත් පොලියක් නොතිබුණේ නම් සලකුණ ඉවත් කරන්න.', w_rent_zero: 'ඔබ කුලිය සලකුණු කළ නමුත් කුලියක් ඇතුළත් කළේ නැත. එය එක් කරන්න, නැතහොත් සලකුණ ඉවත් කරන්න.', w_tin_len: '%: TIN අංකයක ඉලක්කම් 9 ක් ඇත. සහතිකය සමඟ මෙම අංකය පරීක්ෂා කරන්න.',
   app_title: 'ආදායම් බදු ප්‍රතිලාභ සහායක', app_sub: 'තක්සේරු වර්ෂය 2025/2026 · පුද්ගලයින්',
   deadline: '2026 දෙසැම්බර් 14 ට පෙර RAMIS හරහා ගොනු කරන්න', private_note: 'ඔබේ පිළිතුරු මෙම බ්‍රව්සරයේ පමණක් රැඳේ. කිසිවක් කොතැනකටවත් යවන්නේ නැත.',
   st_start: 'ආරම්භය', st_income: 'ඔබේ ආදායම', st_details: 'ඔබේ විස්තර', st_salary: 'වැටුප', st_interest: 'බැංකු පොලිය',
@@ -514,6 +516,7 @@ si: {
   disclaimer: 'නොමිලේ ලබා දෙන ස්වයං-උපකාරක මෙවලමකින් සකස් කරන ලදී. ඔබ ඉදිරිපත් කරන ප්‍රතිලාභය ඔබේ වගකීමයි. අසාමාන්‍ය අවස්ථා IRD සමඟ පරීක්ෂා කරන්න.'
 },
 ta: {
+  w_sal_zero: 'சம்பளத்தைத் தேர்ந்தெடுத்தீர்கள், ஆனால் சம்பளம் உள்ளிடவில்லை. T-10 இலிருந்து சேர்க்கவும், அல்லது தேர்வை நீக்கவும்.', w_int_zero: 'வங்கி வட்டியைத் தேர்ந்தெடுத்தீர்கள், ஆனால் வட்டி உள்ளிடவில்லை. வங்கிச் சான்றிதழிலிருந்து மொத்த வட்டியைச் சேர்க்கவும், அல்லது வட்டி இல்லையெனில் தேர்வை நீக்கவும்.', w_rent_zero: 'வாடகையைத் தேர்ந்தெடுத்தீர்கள், ஆனால் வாடகை உள்ளிடவில்லை. சேர்க்கவும், அல்லது தேர்வை நீக்கவும்.', w_tin_len: '%: TIN இல் 9 இலக்கங்கள் உள்ளன. சான்றிதழுடன் இந்த எண்ணைச் சரிபாருங்கள்.',
   app_title: 'வருமான வரி அறிக்கை உதவியாளர்', app_sub: 'மதிப்பீட்டு ஆண்டு 2025/2026 · தனிநபர்கள்',
   deadline: '2026 டிசம்பர் 14 க்குள் RAMIS இல் தாக்கல் செய்யுங்கள்', private_note: 'உங்கள் பதில்கள் இந்த உலாவியில் மட்டுமே இருக்கும். எதுவும் எங்கும் அனுப்பப்படாது.',
   st_start: 'தொடக்கம்', st_income: 'உங்கள் வருமானம்', st_details: 'உங்கள் விவரங்கள்', st_salary: 'சம்பளம்', st_interest: 'வங்கி வட்டி',
@@ -800,8 +803,19 @@ function reviewView() {
       ${body[s.id]()}<label class="conf"><input type="checkbox" data-conf="${s.id}" ${isConf(s.id) ? 'checked' : ''}> <span class="${isConf(s.id) ? 'done' : ''}">${esc(t('rev_confirm'))}</span></label></div>`).join('')}
     ${allConf() ? '' : `<p class="help">${esc(t('rev_all'))}</p>`}${nav(true, allConf())}`;
 }
+function extraWarnings(c) {
+  const w = [];
+  if (S.inc.salary && !c.s1_105) w.push(['w_sal_zero']);
+  if (S.inc.interest && !c.s3_interest) w.push(['w_int_zero']);
+  if (std() && S.inc.rent && !c.s3_rent) w.push(['w_rent_zero']);
+  const tinBad = v => v && !/^\d{9}$/.test(String(v).replace(/[\s-]/g, ''));
+  if (tinBad(S.payer.tin)) w.push(['w_tin_len', t('det_tin')]);
+  (S.inc.salary ? S.emp : []).forEach((r, i) => { if (tinBad(r.tin)) w.push(['w_tin_len', t('sal_emp_tin') + ' #' + (i + 1)]); });
+  (S.inc.interest ? S.int : []).forEach((r, i) => { if (tinBad(r.tin)) w.push(['w_tin_len', t('int_bank_tin') + ' #' + (i + 1)]); });
+  return w;
+}
 function warnings(c) {
-  return c.warnings.map(([k, i]) => `<p class="warn">⚠ ${esc(t(k).replace('%', i ?? ''))}</p>`).join('');
+  return c.warnings.concat(extraWarnings(c)).map(([k, i]) => `<p class="warn">⚠ ${esc(t(k).replace('%', i ?? ''))}</p>`).join('');
 }
 
 // ---- master document (English labels match IRD forms)

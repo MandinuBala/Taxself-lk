@@ -428,8 +428,19 @@ function reviewView() {
       ${body[s.id]()}<label class="conf"><input type="checkbox" data-conf="${s.id}" ${isConf(s.id) ? 'checked' : ''}> <span class="${isConf(s.id) ? 'done' : ''}">${esc(t('rev_confirm'))}</span></label></div>`).join('')}
     ${allConf() ? '' : `<p class="help">${esc(t('rev_all'))}</p>`}${nav(true, allConf())}`;
 }
+function extraWarnings(c) {
+  const w = [];
+  if (S.inc.salary && !c.s1_105) w.push(['w_sal_zero']);
+  if (S.inc.interest && !c.s3_interest) w.push(['w_int_zero']);
+  if (std() && S.inc.rent && !c.s3_rent) w.push(['w_rent_zero']);
+  const tinBad = v => v && !/^\d{9}$/.test(String(v).replace(/[\s-]/g, ''));
+  if (tinBad(S.payer.tin)) w.push(['w_tin_len', t('det_tin')]);
+  (S.inc.salary ? S.emp : []).forEach((r, i) => { if (tinBad(r.tin)) w.push(['w_tin_len', t('sal_emp_tin') + ' #' + (i + 1)]); });
+  (S.inc.interest ? S.int : []).forEach((r, i) => { if (tinBad(r.tin)) w.push(['w_tin_len', t('int_bank_tin') + ' #' + (i + 1)]); });
+  return w;
+}
 function warnings(c) {
-  return c.warnings.map(([k, i]) => `<p class="warn">⚠ ${esc(t(k).replace('%', i ?? ''))}</p>`).join('');
+  return c.warnings.concat(extraWarnings(c)).map(([k, i]) => `<p class="warn">⚠ ${esc(t(k).replace('%', i ?? ''))}</p>`).join('');
 }
 
 // ---- master document (English labels match IRD forms)

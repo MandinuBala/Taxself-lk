@@ -111,3 +111,8 @@ t('IRD Example 5 rent relief + credits', () => {
   assert.strictEqual(c.s9_908, R(630000));
 });
 console.log(n, 'tests passed (with IRD examples)');
+t('user test: Kanika-style salary only, bank row with zero interest dropped', () => {
+  const c = E.compute({ route: 'simplified', emp: [{ type: 'A', name: 'X', rem: '2310000', apit: '30600' }], int: [{ bank: 'UB', amount: '0' }] });
+  assert.strictEqual(c.r120, R(510000)); assert.strictEqual(c.r170, R(30600)); assert.strictEqual(c.r190, 0);
+  assert.strictEqual(c.rows.intr.length, 0);
+});
